@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>MetroCard</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+
+    /* GENERAL */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .project-page section {
+      min-height: unset;
+      display: block;
+      place-items: unset;
+      padding: 0;
+    }
+
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw));
+      margin: 0 auto;
+    }
+
+    /* HERO */
+
+    .project-hero {
+      padding: 170px 0 100px !important;
+    }
+
+    .project-eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 24px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8vw, 108px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      margin: 0;
+      max-width: 1100px;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-intro-copy {
+      font-size: clamp(20px, 2vw, 27px);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+      max-width: 800px;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 25px;
+      align-content: start;
+    }
+
+    .meta-item {
+      display: grid;
+      gap: 5px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* HERO VIDEO */
+
+    .hero-video-wrapper {
+      max-width: 850px;
+      margin: 70px auto 0;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #000;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-video-wrapper video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+
+    /* PROJECT SECTIONS */
+
+    .project-section {
+      padding: 120px 0 !important;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.3fr 1.7fr;
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 55px;
+    }
+
+    .section-number {
+      color: var(--accent-2);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .section-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin: 0 0 22px;
+      max-width: 850px;
+    }
+
+    .section-content p {
+      color: var(--muted);
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.7;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .section-content p + p {
+      margin-top: 20px;
+    }
+
+    /* MEDIA GRID */
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .media-frame {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 10;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-frame.contain img {
+      object-fit: contain;
+    }
+
+    .media-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .media-caption {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* ORIGINAL METROCARD */
+
+    .original-metrocard {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .original-metrocard img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+    }
+
+    .original-metrocard .media-caption {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* FULL WIDTH MEDIA */
+
+    .full-media {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .full-media img,
+    .full-media video {
+      width: 100%;
+      height: auto;
+    }
+
+    .full-media + .media-caption {
+      margin-top: 15px;
+    }
+
+    /* DESIGN BREAKDOWN */
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .breakdown-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      transition:
+        transform .3s ease,
+        border-color .3s ease;
+    }
+
+    .breakdown-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(165, 139, 255, .35);
+    }
+
+    .element-preview {
+      position: relative;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #16161c;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .element-yellow {
+      width: 70%;
+      aspect-ratio: 1.58;
+      border-radius: 10px;
+      background: #ffc928;
+    }
+
+    .element-stripe {
+      width: 80%;
+      height: 42px;
+      background: #050505;
+      border: 1px solid #363636;
+    }
+
+    .element-type {
+      color: #2363ae;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(25px, 3vw, 40px);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -2px;
+      white-space: nowrap;
+    }
+
+    .element-stamp {
+      border: 3px solid #df3339;
+      color: #df3339;
+      padding: 10px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      transform: rotate(-10deg);
+    }
+
+    .element-lines {
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.line-blue,
+.line-yellow {
+  width: 100%;
+  height: 12px;
+  border-radius: 20px;
+}
+
+.line-blue {
+  background: #2363ae;
+}
+
+.line-yellow {
+  background: #ffc928;
+}
+
+    .element-light {
+      width: 65%;
+      aspect-ratio: 1.58;
+      border-radius: 10px;
+      transform: rotate(-15deg);
+      background: linear-gradient(
+        135deg,
+        #fff7bd 0%,
+        #ffcf2e 35%,
+        #bd8208 100%
+      );
+      box-shadow:
+        18px 22px 25px rgba(0, 0, 0, .75),
+        inset 0 1px 3px rgba(255, 255, 255, .8);
+    }
+
+    .breakdown-copy {
+      padding: 24px;
+    }
+
+    .breakdown-copy h3 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-size: 21px;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .breakdown-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* CREATIVE DIRECTION STATEMENT */
+
+    .statement-section {
+      padding: 140px 0 !important;
+      border-top: 1px solid var(--line);
+    }
+
+    .statement-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .statement-text {
+      max-width: 1000px;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 92px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    .statement-text span {
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-2),
+        var(--accent-3)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* MOTION SEQUENCE */
+
+    .sequence-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .sequence-row {
+      display: grid;
+      grid-template-columns: 0.15fr 0.85fr 1fr;
+      gap: 35px;
+      align-items: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sequence-row:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .sequence-index {
+      color: var(--accent-2);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .sequence-image {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .sequence-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sequence-copy h3 {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+
+    .sequence-copy p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* MOTION PRINCIPLES */
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 55px;
+    }
+
+    .principle-card {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(
+        160deg,
+        rgba(255, 139, 209, .05),
+        rgba(165, 139, 255, .05)
+      );
+    }
+
+    .principle-card h3 {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin: 0 0 14px;
+    }
+
+    .principle-card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* BEFORE / AFTER */
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .comparison-item {
+      position: relative;
+    }
+
+    .comparison-image {
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .comparison-image img,
+    .comparison-image video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .comparison-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 13px;
+      background: rgba(11, 11, 16, 0.82);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* REFLECTION */
+
+    .reflection-block {
+      padding: clamp(30px, 6vw, 70px);
+      margin-top: 50px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 139, 209, .07),
+        rgba(165, 139, 255, .08)
+      );
+    }
+
+    .reflection-block h3 {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin: 0 0 25px;
+    }
+
+    .reflection-block p {
+      color: var(--muted);
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.7;
+      max-width: 850px;
+      margin: 0;
+    }
+
+    /* PROJECT END */
+
+    .project-end {
+      padding: 110px 0 !important;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-end-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .project-end-eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .project-end h2 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .project-container {
+        width: min(calc(100% - 30px), var(--maxw));
+      }
+
+      .project-hero {
+        padding: 140px 0 80px !important;
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sequence-row {
+        grid-template-columns: 0.1fr 0.9fr 1fr;
+        gap: 20px;
+      }
+
+      .project-end-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+    }
+
+    @media (max-width: 640px) {
+
+      .project-hero {
+        padding-top: 120px !important;
+      }
+
+      .project-title {
+        font-size: clamp(46px, 13vw, 72px);
+      }
+
+      .project-section {
+        padding: 85px 0 !important;
+      }
+
+      .statement-section {
+        padding: 90px 0 !important;
+      }
+
+      .media-grid,
+      .breakdown-grid,
+      .principles-grid,
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sequence-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .principle-card {
+        padding: 24px;
+      }
+
+      .hero-video-wrapper {
+        margin-top: 45px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- PORTFOLIO BACKGROUND -->
+
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="nav">
+
+      <div class="logo">
+        CT · <span>UX</span>
+      </div>
+
+      <div>
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#works" class="active">Works</a>
+        <a href="../index.html#contact" class="btn-ghost">Contact</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="project-page">
+
+    <!-- HERO -->
+
+    <section class="project-hero">
+
+      <div class="project-container">
+
+        <p class="project-eyebrow">
+          Motion Design · Parsons School of Design
+        </p>
+
+        <h1 class="project-title">
+          MetroCard
+        </h1>
+
+        <div class="project-intro">
+
+          <p class="project-intro-copy">
+            What happens when an object designed for a city in constant
+            movement begins to move itself? Through motion, typography,
+            and visual storytelling, I reimagined New York City's
+            iconic MetroCard by deconstructing its visual identity
+            and gradually rebuilding it on screen.
+          </p>
+
+          <div class="project-meta">
+
+            <div class="meta-item">
+              <span class="meta-label">Role</span>
+              <span class="meta-value">
+                Motion Designer · Visual Designer
+              </span>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Tools</span>
+              <span class="meta-value">
+                Adobe After Effects
+              </span>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Focus</span>
+              <span class="meta-value">
+                Motion Design · Typography · Visual Storytelling
+              </span>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Timeline</span>
+              <span class="meta-value">
+                Fall 2026
+              </span>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">Project Type</span>
+              <span class="meta-value">
+                Academic · Individual Project
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- FINAL ANIMATION -->
+
+        <div class="hero-video-wrapper">
+
+          <video
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="MetroCard final motion design animation"
+          >
+
+            <source
+              src="../media/metrocard-final.mp4"
+              type="video/mp4"
+            >
+
+            <source
+              src="../media/VictoriaGodinho.MOV"
+              type="video/quicktime"
+            >
+
+            Your browser does not support HTML video.
+
+          </video>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 01 — THE CONCEPT -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">01</div>
+
+          <div class="section-content">
+
+            <h2>
+              Finding movement in an everyday object
+            </h2>
+
+            <p>
+              This project began with a print-to-motion assignment
+              exploring how a static graphic object could be translated
+              into an animated experience. I chose the MetroCard because
+              of its relationship with New York City, a place where
+              movement is embedded in everyday life.
+            </p>
+
+            <p>
+              Living in New York, I became interested in how such a small
+              object could represent something much larger: the daily
+              movement of people, the visual language of public
+              transportation, and the shared experience of navigating
+              the city.
+            </p>
+
+            <p>
+              Instead of treating the MetroCard as a single image to
+              animate, I approached it as a collection of individual
+              graphic elements. Each component became an opportunity
+              to explore how motion could communicate identity,
+              function, and recognition.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- ORIGINAL METROCARD IMAGE -->
+
+        <div class="original-metrocard">
+
+          <img
+            src="../media/metrocard-original.jpg"
+            alt="Original New York City MetroCard"
+          >
+
+          <p class="media-caption">
+            The original MetroCard served as the visual foundation
+            for the animation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 02 — DECONSTRUCTION -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">02</div>
+
+          <div class="section-content">
+
+            <h2>
+              Deconstructing a recognizable visual identity
+            </h2>
+
+            <p>
+              Before developing the animation, I broke the MetroCard
+              down into its individual visual components, examining
+              how its typography, colors, graphic details, magnetic
+              stripe, lighting, and physical characteristics contributed
+              to its overall identity.
+            </p>
+
+            <p>
+              Separating these elements allowed me to animate them
+              independently and consider how each could enter the
+              composition with a distinct visual behavior. The familiar
+              object would emerge gradually, becoming recognizable
+              through the accumulation of its individual parts.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="breakdown-grid">
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+              <div class="element-yellow"></div>
+            </div>
+
+            <div class="breakdown-copy">
+
+              <h3>Color & Surface</h3>
+
+              <p>
+                The signature yellow surface establishes the card's
+                recognizable visual foundation.
+              </p>
+
+            </div>
+
+          </article>
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+              <div class="element-stripe"></div>
+            </div>
+
+            <div class="breakdown-copy">
+
+              <h3>Magnetic Stripe</h3>
+
+              <p>
+                A functional component becomes a graphic element
+                with its own movement and presence.
+              </p>
+
+            </div>
+
+          </article>
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+              <div class="element-type">MetroCard</div>
+            </div>
+
+            <div class="breakdown-copy">
+
+              <h3>Typography</h3>
+
+              <p>
+                The distinctive lettering becomes a central moment
+                of recognition within the animated sequence.
+              </p>
+
+            </div>
+
+          </article>
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+  <img src="../media/mta-stamp-red.png"
+       alt="MTA Stamp"
+       style="width: 100px; height: auto;">
+</div>
+
+            <div class="breakdown-copy">
+
+              <h3>Printed Details</h3>
+
+              <p>
+                The small red graphic markings contribute to the
+                authenticity and character of the physical object.
+              </p>
+
+            </div>
+
+          </article>
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+  <div class="element-lines">
+    <div class="line-blue"></div>
+    <div class="line-yellow"></div>
+  </div>
+</div>
+
+            <div class="breakdown-copy">
+
+              <h3>Directional Graphics</h3>
+
+              <p>
+                The blue and yellow lines translate the movement of
+  New York's subway system into a dynamic visual language.
+              </p>
+
+            </div>
+
+          </article>
+
+          <article class="breakdown-card">
+
+            <div class="element-preview">
+              <div class="element-light"></div>
+            </div>
+
+            <div class="breakdown-copy">
+
+              <h3>Light & Depth</h3>
+
+              <p>
+                Shadows, highlights, and perspective give dimensionality
+                to an otherwise flat graphic composition.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <p class="media-caption" style="margin-top: 20px;">
+          Simplified graphic studies illustrating the components
+          explored in the animation.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CREATIVE DIRECTION -->
+
+    <section class="statement-section">
+
+      <div class="project-container">
+
+        <div class="statement-label">
+          Creative Direction
+        </div>
+
+        <h2 class="statement-text">
+
+          The MetroCard was already an object associated with movement.
+
+          <span>
+            I wanted its design to embody that movement.
+          </span>
+
+        </h2>
+
+      </div>
+
+    </section>
+
+    <!-- 03 — SKETCHES & STORYBOARD -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">03</div>
+
+          <div class="section-content">
+
+            <h2>
+              From static composition to visual sequence
+            </h2>
+
+            <p>
+              My process began with exploring how the different
+              components of the MetroCard could be introduced over
+              time. Through sketches and visual planning, I considered
+              their order of appearance, the transitions between them,
+              and the moment at which the viewer would recognize
+              the complete object.
+            </p>
+
+            <p>
+              The challenge was to create a sequence that felt
+              intentional rather than simply animating every element
+              separately. Each transition needed to contribute to
+              a larger visual progression, moving from abstraction
+              toward a familiar and recognizable composition.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="media-grid" style="grid-template-columns: 1fr; max-width: 700px; margin: 0 auto;">
+
+          <!-- INITIAL SKETCHES IMAGE -->
+
+          <div class="media-card">
+
+            <div class="media-frame contain">
+
+              <img
+                src="../media/metrocard-sketches.jpg"
+                alt="Initial MetroCard animation sketches"
+              >
+
+            </div>
+
+            <div class="media-label">
+              Early Exploration
+            </div>
+
+            <div class="media-caption">
+              Exploring how individual graphic elements could
+              enter and interact within the composition.
+            </div>
+
+          </div>
+
+        
+
+      </div>
+
+    </section>
+
+    <!-- 04 — MOTION DEVELOPMENT -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">04</div>
+
+          <div class="section-content">
+
+            <h2>
+              Building recognition through movement
+            </h2>
+
+            <p>
+              I developed the animation in Adobe After Effects,
+              using layering, position, scale, perspective, and
+              typography to gradually reconstruct the MetroCard.
+              I wanted the viewer to experience the process of
+              recognizing the object rather than immediately
+              presenting its completed form.
+            </p>
+
+            <p>
+              The motion sequence moves from references to New York's
+              transportation environment toward increasingly recognizable
+              graphic details. As the individual components enter the
+              frame, the composition develops its own rhythm and
+              eventually resolves into the complete MetroCard.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="sequence-list">
+
+          <!-- FRAME 01 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">01</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame1.jpg"
+                alt="Opening subway imagery"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Establishing the environment</h3>
+
+              <p>
+                The opening references New York City's subway
+                environment, connecting the animation to the
+                urban context in which the MetroCard exists.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- FRAME 02 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">02</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame2.jpg"
+                alt="Animated blue and yellow graphic lines"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Introducing a graphic language</h3>
+
+              <p>
+                Blue and yellow lines introduce the visual
+                vocabulary of the piece, drawing a connection
+                between the graphic identity of the card and
+                the movement associated with public transportation.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- FRAME 03 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">03</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame3.jpg"
+                alt="Formation of the MetroCard surface"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Transforming graphics into an object</h3>
+
+              <p>
+                The graphic elements begin to establish the
+                structure of the MetroCard. The yellow surface
+                and black stripe provide the visual foundation
+                for the details that follow.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- FRAME 04 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">04</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame4.jpg"
+                alt="MetroCard typography entering the composition"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Animating recognition</h3>
+
+              <p>
+                I explored how the MetroCard lettering could
+                enter through depth and perspective, drawing
+                inspiration from the sensation of a subway
+                train approaching. Typography becomes an
+                active part of the storytelling rather than
+                a static label placed onto the card.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- FRAME 05 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">05</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame5.jpg"
+                alt="Printed details and directional graphics"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Completing the visual identity</h3>
+
+              <p>
+                The smaller printed details, red markings,
+                and directional graphics complete the
+                object's identity. These elements reinforce
+                its familiarity and connect the animation
+                back to the physical MetroCard.
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- FRAME 06 -->
+
+          <div class="sequence-row">
+
+            <div class="sequence-index">06</div>
+
+            <div class="sequence-image">
+
+              <img
+                src="../media/metrocard-frame6.jpg"
+                alt="Final assembled MetroCard"
+              >
+
+            </div>
+
+            <div class="sequence-copy">
+
+              <h3>Resolving the composition</h3>
+
+              <p>
+                The individual elements come together in the
+                completed MetroCard. Lighting, perspective,
+                and shadows help transform the graphic
+                composition into an object with physical
+                presence.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- MOTION DESIGN PRINCIPLES -->
+
+        <div class="principles-grid">
+
+          <article class="principle-card">
+
+            <h3>Timing & Rhythm</h3>
+
+            <p>
+              The staggered introduction of graphic elements creates
+              a visual rhythm, allowing each component to establish
+              its presence while maintaining the progression of
+              the overall composition.
+            </p>
+
+          </article>
+
+          <article class="principle-card">
+
+            <h3>Kinetic Typography</h3>
+
+            <p>
+              Typography becomes an expressive component of the
+              animation. Its movement draws attention to the
+              MetroCard's identity and creates a connection
+              between graphic design and transportation.
+            </p>
+
+          </article>
+
+          <article class="principle-card">
+
+            <h3>Depth & Perspective</h3>
+
+            <p>
+              Changes in scale, perspective, illumination, and
+              shadow create a sense of dimensionality, moving
+              the MetroCard beyond its original flat printed format.
+            </p>
+
+          </article>
+
+          <article class="principle-card">
+
+            <h3>Visual Hierarchy</h3>
+
+            <p>
+              By controlling when each element becomes visible,
+              I use motion to guide the viewer's attention and
+              establish a hierarchy that develops over time.
+            </p>
+
+          </article>
+
+        </div>
+
+        <!-- AFTER EFFECTS PROCESS IMAGE -->
+
+        <div class="full-media" style="margin-top: 50px;">
+
+          <img
+            src="../media/metrocard-aftereffects.png"
+            alt="MetroCard animation timeline in Adobe After Effects"
+          >
+
+        </div>
+
+        <p class="media-caption">
+          Motion development and technical process in Adobe After Effects.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- 05 — FEEDBACK & ITERATION -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">05</div>
+
+          <div class="section-content">
+
+            <h2>
+              Refining the relationship between movement and meaning
+            </h2>
+
+            <p>
+              Throughout the development of the animation, I explored
+              how different approaches to timing, transitions, and
+              visual composition could influence the way the viewer
+              experienced the MetroCard.
+            </p>
+
+            <p>
+              My focus was on creating a coherent visual progression
+              in which the movement of each individual component
+              contributed to the identity of the final object.
+            </p>
+
+          </div>
+
+        </div>
+
+<div class="comparison-grid" style="grid-template-columns: 1fr; max-width: 850px; margin: 0 auto;">
+
+          </div>
+
+          <!-- FINAL ANIMATION -->
+
+          <div class="comparison-item">
+
+            <div class="comparison-image">
+
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              >
+
+                <source
+                  src="../media/metrocard-final.mp4"
+                  type="video/mp4"
+                >
+
+                <source
+                  src="../media/VictoriaGodinho.MOV"
+                  type="video/quicktime"
+                >
+
+              </video>
+
+            </div>
+
+            <div class="comparison-tag">
+              Final Animation
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BACK TO WORK -->
+
+    <section class="project-end">
+
+      <div class="project-container">
+
+        <div class="project-end-inner">
+
+          <div>
+
+            <div class="project-end-eyebrow">
+              Selected Work
+            </div>
+
+            <h2>
+              Explore more.
+            </h2>
+
+          </div>
+
+          <a
+            href="../index.html#works"
+            class="btn"
+          >
+            ← Back to Works
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © <span id="year"></span> Creative Technologist · UX Designer:
+    Built with HTML, CSS and JS.
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+</html>
