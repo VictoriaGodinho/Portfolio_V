@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -10,12 +11,27 @@
 
   <style>
 
+    /* =========================================================
+       GENERAL
+    ========================================================= */
+
     * {
       box-sizing: border-box;
     }
 
     body {
       overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .project-page section {
@@ -30,7 +46,9 @@
       margin: 0 auto;
     }
 
-    /* HERO */
+    /* =========================================================
+       HERO
+    ========================================================= */
 
     .project-hero {
       padding: 170px 0 100px !important;
@@ -106,7 +124,9 @@
       line-height: 1.5;
     }
 
-    /* HERO SHOWCASE */
+    /* =========================================================
+       HERO SHOWCASE
+    ========================================================= */
 
     .hero-showcase {
       display: grid;
@@ -172,7 +192,9 @@
       height: auto;
     }
 
-    /* PROJECT SECTIONS */
+    /* =========================================================
+       PROJECT SECTIONS
+    ========================================================= */
 
     .project-section {
       padding: 120px 0 !important;
@@ -216,7 +238,9 @@
       margin-top: 20px;
     }
 
-    /* PRODUCT CONTEXT */
+    /* =========================================================
+       PRODUCT CONTEXT
+    ========================================================= */
 
     .context-grid {
       display: grid;
@@ -260,7 +284,9 @@
       margin: 0;
     }
 
-    /* LARGE STATEMENT */
+    /* =========================================================
+       LARGE STATEMENT
+    ========================================================= */
 
     .statement-section {
       padding: 130px 0 !important;
@@ -290,7 +316,9 @@
       color: transparent;
     }
 
-    /* PROCESS */
+    /* =========================================================
+       DESIGN PROCESS
+    ========================================================= */
 
     .process-list {
       display: grid;
@@ -330,7 +358,90 @@
       margin: 0;
     }
 
-    /* APP INTERFACE SHOWCASE */
+    /* =========================================================
+       USER FLOWS & INFORMATION ARCHITECTURE
+    ========================================================= */
+
+    .userflow-block {
+      padding: 50px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .userflow-block:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .userflow-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+    }
+
+    .userflow-block h3 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-size: clamp(26px, 3.5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      margin: 0 0 20px;
+    }
+
+    .userflow-block p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 850px;
+      margin: 0 0 18px;
+    }
+
+    .userflow-image {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      padding: clamp(12px, 3vw, 30px);
+      margin-top: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .userflow-image a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .userflow-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      transition: transform .4s ease;
+    }
+
+    .userflow-image:hover img {
+      transform: scale(1.015);
+    }
+
+    .userflow-image.compact {
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .userflow-block .userflow-caption {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 15px;
+      margin-bottom: 0;
+      max-width: none;
+    }
+
+    /* =========================================================
+       APP INTERFACE SHOWCASE
+    ========================================================= */
 
     .interface-grid {
       display: grid;
@@ -403,7 +514,9 @@
       margin-top: 18px;
     }
 
-    /* PRODUCT FEATURES */
+    /* =========================================================
+       PRODUCT FEATURES
+    ========================================================= */
 
     .features-grid {
       display: grid;
@@ -454,7 +567,9 @@
       margin: 0;
     }
 
-    /* VIDEO DEMONSTRATIONS */
+    /* =========================================================
+       VIDEO DEMONSTRATIONS
+    ========================================================= */
 
     .demo-grid {
       display: grid;
@@ -508,7 +623,9 @@
       margin: 0;
     }
 
-    /* REFLECTION */
+    /* =========================================================
+       REFLECTION
+    ========================================================= */
 
     .reflection-block {
       padding: clamp(30px, 6vw, 70px);
@@ -538,11 +655,19 @@
       margin: 0;
     }
 
+    .reflection-block .project-eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
     .reflection-block p + p {
       margin-top: 20px;
     }
 
-    /* PROJECT END */
+    /* =========================================================
+       PROJECT END
+    ========================================================= */
 
     .project-end {
       padding: 110px 0 !important;
@@ -565,7 +690,9 @@
       margin: 0;
     }
 
-    /* RESPONSIVE */
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
 
     @media (max-width: 900px) {
 
@@ -646,19 +773,36 @@
         margin-top: 45px;
       }
 
+      .userflow-block {
+        padding: 35px 0;
+      }
+
+      .userflow-image {
+        padding: 8px;
+      }
+
+      .userflow-block p {
+        font-size: 15px;
+      }
+
     }
 
   </style>
+
 </head>
 
 <body>
 
+  <!-- PORTFOLIO BACKGROUND -->
+
   <div class="bg-orbs" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+
 
   <!-- NAVIGATION -->
 
   <header>
+
     <nav class="nav">
 
       <div class="logo">
@@ -673,11 +817,16 @@
       </div>
 
     </nav>
+
   </header>
+
 
   <main class="project-page">
 
-    <!-- HERO -->
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
 
     <section class="project-hero">
 
@@ -754,6 +903,7 @@
 
         </div>
 
+
         <!-- HERO APP SHOWCASE -->
 
         <div class="hero-showcase">
@@ -796,7 +946,10 @@
 
     </section>
 
-    <!-- 01 — THE CHALLENGE -->
+
+    <!-- =========================================================
+         01 — THE CHALLENGE
+    ========================================================== -->
 
     <section class="project-section">
 
@@ -832,11 +985,14 @@
 
         </div>
 
+
         <div class="context-grid">
 
           <article class="context-card">
 
-            <div class="context-label">01 — Accessibility</div>
+            <div class="context-label">
+              01 — Accessibility
+            </div>
 
             <h3>Finding support</h3>
 
@@ -848,9 +1004,12 @@
 
           </article>
 
+
           <article class="context-card">
 
-            <div class="context-label">02 — Usability</div>
+            <div class="context-label">
+              02 — Usability
+            </div>
 
             <h3>Clear navigation</h3>
 
@@ -861,9 +1020,12 @@
 
           </article>
 
+
           <article class="context-card">
 
-            <div class="context-label">03 — Wellbeing</div>
+            <div class="context-label">
+              03 — Wellbeing
+            </div>
 
             <h3>Everyday needs</h3>
 
@@ -881,7 +1043,10 @@
 
     </section>
 
-    <!-- DESIGN STATEMENT -->
+
+    <!-- =========================================================
+         PRODUCT VISION
+    ========================================================== -->
 
     <section class="statement-section">
 
@@ -905,7 +1070,10 @@
 
     </section>
 
-    <!-- 02 — RESEARCH AND PRODUCT DEVELOPMENT -->
+
+    <!-- =========================================================
+         02 — RESEARCH AND PRODUCT DEVELOPMENT
+    ========================================================== -->
 
     <section class="project-section">
 
@@ -940,6 +1108,7 @@
 
         </div>
 
+
         <div class="process-list">
 
           <div class="process-row">
@@ -957,6 +1126,7 @@
 
           </div>
 
+
           <div class="process-row">
 
             <div class="process-number">02</div>
@@ -971,6 +1141,7 @@
 
           </div>
 
+
           <div class="process-row">
 
             <div class="process-number">03</div>
@@ -979,11 +1150,12 @@
 
             <p>
               Developing the structure of the mobile experience
-              and considering how users would move between
-              the application's different functions.
+              and mapping how patients and psychologists would
+              move between the application's different functions.
             </p>
 
           </div>
+
 
           <div class="process-row">
 
@@ -1005,7 +1177,10 @@
 
     </section>
 
-    <!-- 03 — USER EXPERIENCE -->
+
+    <!-- =========================================================
+         03 — USER FLOWS & INFORMATION ARCHITECTURE
+    ========================================================== -->
 
     <section class="project-section">
 
@@ -1018,7 +1193,398 @@
           <div class="section-content">
 
             <h2>
-              Designing a clear entry point to support
+              Designing the experience before building the product
+            </h2>
+
+            <p>
+              In March 2021, we developed a comprehensive set of
+              wireframes to define the application's information
+              architecture, navigation, and core interactions.
+              This process allowed us to visualize the experience
+              from both the patient and psychologist perspectives
+              before developing the final interface.
+            </p>
+
+            <p>
+              Each user flow addressed a different need, from
+              accessing immediate psychological support to
+              scheduling appointments, managing consultations,
+              processing payments, and discovering educational
+              resources.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- FLOW 01 — LOGIN -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 01
+          </div>
+
+          <h3>
+            Authentication & Role-Based Navigation
+          </h3>
+
+          <p>
+            The initial experience introduces the application
+            through a welcome and authentication screen.
+            After signing in, patients and psychologists access
+            different dashboards tailored to their respective
+            needs and responsibilities.
+          </p>
+
+          <p>
+            This distinction establishes the foundation of the
+            application's role-based information architecture,
+            allowing the product to accommodate two different
+            types of users within the same platform.
+          </p>
+
+          <div class="userflow-image">
+
+            <a
+              href="../media/healthyminds-flow-login.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-login.png"
+                alt="Original SanaMente authentication and role-based navigation wireframes"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Authentication, patient dashboard,
+            and psychologist dashboard. March 2021.
+          </p>
+
+        </div>
+
+
+        <!-- FLOW 02 — IMMEDIATE CONSULTATION -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 02
+          </div>
+
+          <h3>
+            Immediate Psychological Support
+          </h3>
+
+          <p>
+            The immediate consultation flow was designed for
+            users seeking support without scheduling an appointment
+            in advance. The proposed journey incorporates payment
+            when no consultation coupons are available, a connection
+            screen, and a video consultation with a specialist.
+          </p>
+
+          <p>
+            The flow establishes a direct pathway between
+            requesting support and connecting with a professional.
+          </p>
+
+          <div class="userflow-image">
+
+            <a
+              href="../media/healthyminds-flow-consultation.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-consultation.png"
+                alt="Immediate psychological consultation and payment user flow"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Payment, specialist connection,
+            and video consultation.
+          </p>
+
+        </div>
+
+
+        <!-- FLOW 03 — APPOINTMENT BOOKING -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 03
+          </div>
+
+          <h3>
+            Finding a Specialist & Scheduling an Appointment
+          </h3>
+
+          <p>
+            The appointment scheduling journey breaks a complex
+            task into a sequence of manageable decisions.
+            Users select a specialty, choose a psychologist,
+            identify an available date and time, and complete
+            the payment process when required.
+          </p>
+
+          <p>
+            The final confirmation screen communicates that
+            the appointment has been successfully reserved
+            and indicates that the details will be sent
+            through email.
+          </p>
+
+          <div class="userflow-image">
+
+            <a
+              href="../media/healthyminds-flow-booking.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-booking.png"
+                alt="Appointment booking, specialist selection, payment and confirmation wireframes"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Specialty selection, specialist
+            selection, scheduling, payment, and confirmation.
+          </p>
+
+        </div>
+
+
+        <!-- FLOW 04 — PATIENT HISTORY -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 04
+          </div>
+
+          <h3>
+            Consultation History & Follow-Up Care
+          </h3>
+
+          <p>
+            The consultation history provides patients with
+            a centralized location to navigate previous and
+            upcoming appointments. From an individual appointment
+            record, users can access consultation details and
+            schedule another session.
+          </p>
+
+          <p>
+            This flow considers continuity of care beyond
+            the initial consultation, connecting appointment
+            information with future scheduling decisions.
+          </p>
+
+          <div class="userflow-image">
+
+            <a
+              href="../media/healthyminds-flow-history.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-history.png"
+                alt="Patient consultation history and follow-up appointment wireframes"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Consultation history,
+            appointment details, and rescheduling.
+          </p>
+
+        </div>
+
+
+        <!-- FLOW 05 — PSYCHOLOGIST EXPERIENCE -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 05
+          </div>
+
+          <h3>
+            Designing for Mental Health Professionals
+          </h3>
+
+          <p>
+            SanaMente required a separate experience for
+            psychologists. While patients primarily navigate
+            the application to access support, professionals
+            need to manage appointments, review patient-related
+            consultation information, and arrange follow-up
+            sessions.
+          </p>
+
+          <p>
+            Mapping both sides of the experience helped define
+            the relationship between patients and professionals
+            within the same digital product.
+          </p>
+
+          <div class="userflow-image">
+
+            <a
+              href="../media/healthyminds-flow-psychologist.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-psychologist.png"
+                alt="Psychologist appointment management and patient consultation wireframes"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Professional appointment
+            management and follow-up scheduling.
+          </p>
+
+        </div>
+
+
+        <!-- FLOW 06 — WELLBEING RESOURCES -->
+
+        <div class="userflow-block">
+
+          <div class="userflow-label">
+            User Flow 06
+          </div>
+
+          <h3>
+            Exploring Mental Health & Wellbeing Resources
+          </h3>
+
+          <p>
+            Beyond psychological consultations, the application
+            explored a category-based approach to educational
+            resources. Users could navigate topics such as
+            sexuality, stress, and childhood-related wellbeing.
+          </p>
+
+          <p>
+            The proposed category experience connects relevant
+            information with a directory of professionals,
+            creating an additional pathway between learning
+            about mental health and accessing support.
+          </p>
+
+          <div class="userflow-image compact">
+
+            <a
+              href="../media/healthyminds-flow-topics.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <img
+                src="../media/healthyminds-flow-topics.png"
+                alt="Mental health educational categories and professional directory wireframes"
+                loading="lazy"
+              >
+
+            </a>
+
+          </div>
+
+          <p class="userflow-caption">
+            Original wireframes — Wellbeing categories,
+            educational resources, and professional directory.
+          </p>
+
+        </div>
+
+
+        <!-- WIREFRAME REFLECTION -->
+
+        <div class="reflection-block" style="margin-top: 70px;">
+
+          <p class="project-eyebrow">
+            From Wireframes to Product
+          </p>
+
+          <h3>
+            Designing a connected healthcare experience.
+          </h3>
+
+          <p>
+            These original wireframes document the early
+            development of SanaMente and illustrate the
+            complexity of designing a product for multiple
+            user roles. Rather than focusing exclusively on
+            individual screens, the process considered how
+            different interactions would connect across the
+            entire application, from authentication and
+            consultation to payment and follow-up care.
+          </p>
+
+        </div>
+
+        <p class="media-caption" style="margin-top: 25px;">
+          All wireframes shown above are original project
+          documentation dated March 12, 2021, and have been
+          preserved to illustrate the product development process.
+          Click any image to view it at full resolution.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         04 — USER EXPERIENCE
+    ========================================================== -->
+
+    <section class="project-section">
+
+      <div class="project-container">
+
+        <div class="section-heading">
+
+          <div class="section-number">04</div>
+
+          <div class="section-content">
+
+            <h2>
+              Translating the wireframes into a mobile experience
             </h2>
 
             <p>
@@ -1036,9 +1602,17 @@
               through a single predetermined pathway.
             </p>
 
+            <p>
+              The transition from the original green wireframes
+              to the purple and pink interface introduced a
+              distinct visual identity while retaining recognizable
+              navigation patterns and core functionality.
+            </p>
+
           </div>
 
         </div>
+
 
         <!-- ORIGINAL APP SCREENS -->
 
@@ -1051,6 +1625,7 @@
               <img
                 src="../media/healthyminds-home.jpg"
                 alt="SanaMente original home screen"
+                loading="lazy"
               >
 
             </div>
@@ -1074,6 +1649,7 @@
 
           </article>
 
+
           <article class="interface-card">
 
             <div class="interface-preview">
@@ -1081,6 +1657,7 @@
               <img
                 src="../media/healthyminds-categories.jpg"
                 alt="SanaMente original wellbeing categories interface"
+                loading="lazy"
               >
 
             </div>
@@ -1105,15 +1682,18 @@
 
         </div>
 
+
         <p class="media-caption">
           Original product documentation from 2021. These interfaces
           reflect the application developed at the time, rather than
           a contemporary redesign.
         </p>
 
+
         <!-- CORE FEATURES -->
 
         <div class="features-grid">
+
 
           <article class="feature-card">
 
@@ -1135,6 +1715,7 @@
             </p>
 
           </article>
+
 
           <article class="feature-card">
 
@@ -1158,6 +1739,7 @@
 
           </article>
 
+
           <article class="feature-card">
 
             <div class="feature-icon">
@@ -1178,6 +1760,7 @@
             </p>
 
           </article>
+
 
           <article class="feature-card">
 
@@ -1208,7 +1791,10 @@
 
     </section>
 
-    <!-- 04 — PRODUCT IN ACTION -->
+
+    <!-- =========================================================
+         05 — PRODUCT IN ACTION
+    ========================================================== -->
 
     <section class="project-section">
 
@@ -1216,7 +1802,7 @@
 
         <div class="section-heading">
 
-          <div class="section-number">04</div>
+          <div class="section-number">05</div>
 
           <div class="section-content">
 
@@ -1241,7 +1827,9 @@
 
         </div>
 
+
         <div class="demo-grid">
+
 
           <!-- FIRST VIDEO -->
 
@@ -1262,6 +1850,8 @@
                   src="../media/healthyminds-demo1.mp4"
                   type="video/mp4"
                 >
+
+                Your browser does not support HTML video.
 
               </video>
 
@@ -1284,6 +1874,7 @@
 
           </article>
 
+
           <!-- SECOND VIDEO -->
 
           <article class="demo-card">
@@ -1303,6 +1894,8 @@
                   src="../media/healthyminds-demo2.mp4"
                   type="video/mp4"
                 >
+
+                Your browser does not support HTML video.
 
               </video>
 
@@ -1331,7 +1924,10 @@
 
     </section>
 
-    <!-- 05 — REFLECTION -->
+
+    <!-- =========================================================
+         06 — REFLECTION
+    ========================================================== -->
 
     <section class="project-section">
 
@@ -1339,7 +1935,7 @@
 
         <div class="section-heading">
 
-          <div class="section-number">05</div>
+          <div class="section-number">06</div>
 
           <div class="section-content">
 
@@ -1359,6 +1955,7 @@
 
         </div>
 
+
         <div class="reflection-block">
 
           <p class="project-eyebrow">
@@ -1375,17 +1972,18 @@
             much my understanding of user experience has evolved.
             Today, I would approach many aspects of the interface
             differently, particularly its visual hierarchy,
-            accessibility, and the communication of sensitive
-            information.
+            accessibility, privacy, and the communication of
+            sensitive information.
           </p>
 
           <p>
-            I chose to preserve the original application in this
-            case study because it documents the beginning of
-            my interest in designing digital products. It reflects
-            my early curiosity about how technology could address
-            human needs, an interest that continues to shape
-            the work I create today.
+            I chose to preserve the original application and
+            wireframes in this case study because they document
+            the beginning of my interest in designing digital
+            products. They reflect my early curiosity about
+            how technology could address human needs, an
+            interest that continues to shape the work I create
+            today.
           </p>
 
         </div>
@@ -1394,7 +1992,10 @@
 
     </section>
 
-    <!-- BACK TO WORK -->
+
+    <!-- =========================================================
+         BACK TO WORK
+    ========================================================== -->
 
     <section class="project-end">
 
@@ -1427,14 +2028,24 @@
 
     </section>
 
+
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer>
+
     © <span id="year"></span> Creative Technologist · UX Designer:
     Built with HTML, CSS and JS.
+
   </footer>
+
+
+  <!-- MAIN PORTFOLIO JAVASCRIPT -->
 
   <script src="../js/script.js"></script>
 
 </body>
+
 </html>
