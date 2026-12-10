@@ -1,258 +1,652 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Journey Across Borders — Interactive Game</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Journey Across Borders — Victoria Godinho</title>
+
+  <meta name="description" content="An interactive p5.js game exploring migration, identity, and belonging through three culturally inspired levels.">
+
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* --- Project Layout (same structure as GlowFlow) --- */
-    .project-intro {
-      max-width: 920px;
-      margin: 100px auto 40px;
-      text-align: center;
-      padding: 0 20px;
+
+    /* PROJECT LAYOUT */
+
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw, 1200px));
+      margin: 0 auto;
     }
 
-    .project-intro h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 12px;
+    .project-hero {
+      padding: 170px 0 100px;
     }
 
-    .project-intro p {
-      color: var(--muted);
-      font-size: clamp(16px, 1.2vw, 18px);
-      line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto 24px;
-    }
-
-    /* Live Project Button */
-    .btn-live {
-      display: inline-block;
-      margin-bottom: 30px;
-      padding: 12px 28px;
-      background: linear-gradient(90deg,#ff8bd1,#a58bff);
-      color: #fff;
-      text-decoration: none;
+    .project-kicker {
+      color: var(--accent, #aaa);
+      text-transform: uppercase;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 12px 30px rgba(165, 139, 255, 0.18);
-      border-radius: 25px;
+      letter-spacing: .16em;
+      margin-bottom: 24px;
     }
 
-    .btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(165, 139, 255, 0.25);
+    .project-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(60px, 10vw, 140px);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.055em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
     }
 
-    /* Video Section */
-    .video-frame {
+    .project-subtitle {
+      max-width: 750px;
+      color: var(--muted, #aaa);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .project-description p,
+    .section-description {
+      color: var(--muted, #aaa);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .project-description p {
+      margin: 0 0 20px;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      color: var(--muted, #aaa);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink, #fff);
+      line-height: 1.6;
+    }
+
+
+    /* SECTIONS */
+
+    .project-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .section-number {
+      font-size: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent, #aaa);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
+    }
+
+    .section-description {
+      max-width: 800px;
+      margin: 0 0 48px;
+    }
+
+
+    /* GAMEPLAY VIDEO */
+
+    .media-card {
+      margin: 0;
+      overflow: hidden;
+      background: var(--card, #151515);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+    }
+
+    .media-frame {
+      width: 100%;
+      background: #000;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 auto 60px;
+      overflow: hidden;
+    }
+
+    .media-frame video {
+      display: block;
       width: 100%;
+      height: auto;
+      max-height: 720px;
+      object-fit: contain;
     }
 
-    .video-frame video {
-      width: 100%;
-      max-width: 920px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      background: rgba(255, 255, 255, 0.04);
-      transition: transform 0.4s var(--ease-std), box-shadow 0.4s var(--ease-std);
-      border-radius: 16px;
+    .media-caption {
+      padding: 24px;
+      border-top: 1px solid var(--line, #333);
     }
 
-    .video-frame video:hover {
-      transform: scale(1.015);
-      box-shadow: 0 30px 80px rgba(165, 139, 255, 0.15);
-    }
-
-    /* Content Sections */
-    .content-section {
-      max-width: 850px;
-      margin: 60px auto 20px;
-      padding: 0 24px;
-    }
-
-    .content-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      margin-top: 48px;
+    .media-category {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent, #aaa);
+      font-size: 11px;
       margin-bottom: 10px;
     }
 
-    .content-section p {
-      color: var(--muted);
-      font-size: 18px;
+    .media-caption h3 {
+      color: var(--ink, #fff);
+      font-size: 20px;
+      letter-spacing: -.02em;
+      margin: 0 0 10px;
+    }
+
+    .media-caption p {
+      font-size: 14px;
       line-height: 1.7;
+      color: var(--muted, #aaa);
+      margin: 0;
     }
 
-    /* Gallery */
-    .gallery-section {
-      width: 100%;
+
+    /* LEVEL GALLERY */
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .level-card {
+      margin: 0;
       overflow: hidden;
-      padding: 22px 0 80px;
-    }
-
-    .gallery-block {
-      position: relative;
-      width: 100%;
-      margin: 0 auto 42px;
-      max-width: 1200px;
+      background: var(--card, #151515);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 0 20px;
     }
 
-    .gallery-block img, 
-    .gallery-block video {
+    .level-image {
       width: 100%;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+      aspect-ratio: 4 / 3;
+      background: #111;
+      overflow: hidden;
     }
 
-    .gallery-block.visible img,
-    .gallery-block.visible video {
-      opacity: 1;
-      transform: translateY(0);
+    .level-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .4s ease;
     }
 
-    .caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16.5px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s var(--ease-std) .15s, transform 1s var(--ease-std) .15s;
+    .level-card:hover .level-image img {
+      transform: scale(1.025);
     }
 
-    .gallery-block.visible .caption {
-      opacity: 1;
-      transform: translateY(0);
+    .level-caption {
+      padding: 24px;
+      border-top: 1px solid var(--line, #333);
+      flex: 1;
     }
 
-    .back-row {
-      text-align: center;
-      margin: 80px 0 90px;
+    .level-number {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent, #aaa);
+      font-size: 11px;
+      margin-bottom: 12px;
     }
+
+    .level-caption h3 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      color: var(--ink, #fff);
+      margin: 0 0 12px;
+    }
+
+    .level-caption p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted, #aaa);
+      margin: 0;
+    }
+
+
+    /* PROJECT LINKS */
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      color: var(--ink, #fff);
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s ease;
+    }
+
+    .project-link:hover {
+      background: var(--card, #222);
+      border-color: var(--accent, #aaa);
+      transform: translateY(-3px);
+    }
+
+    .project-bottom {
+      padding: 70px 0 100px;
+      border-top: 1px solid var(--line, #333);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .levels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .project-container {
+        width: calc(100% - 36px);
+      }
+
+      .project-hero {
+        padding: 120px 0 65px;
+      }
+
+      .project-title {
+        font-size: clamp(44px, 11vw, 65px);
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .project-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-section {
+        padding: 65px 0;
+      }
+
+      .section-description {
+        margin-bottom: 30px;
+      }
+
+      .levels-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .media-caption,
+      .level-caption {
+        padding: 18px;
+      }
+
+      .project-bottom {
+        padding: 45px 0 70px;
+      }
+
+    }
+
   </style>
 </head>
 
 <body>
-  <!-- Background layers -->
-  <div class="bg-orbs" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header>
-    <nav class="nav">
-      <div class="logo">CT · <span>UX</span></div>
-      <div>
-        <a href="../index.html">Home</a>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#works" class="active">Works</a>
-        <a href="../index.html#contact" class="btn-ghost">Contact</a>
+  <!-- NAVIGATION -->
+
+<header>
+  <nav class="nav">
+
+    <div class="logo">
+      CT · <span>UX</span>
+    </div>
+
+    <div>
+      <a href="../index.html#home">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#works" class="active">Works</a>
+      <a href="../index.html#contact" class="btn-ghost">Contact</a>
+    </div>
+
+  </nav>
+</header>
+
+
+  <main class="project-container">
+
+    <!-- HERO -->
+
+    <section class="project-hero">
+
+      <div class="project-kicker">
+        Creative Coding · Game Design · Interactive Storytelling
       </div>
-    </nav>
-  </header>
 
-  <!-- Project Title -->
-  <section class="project-intro">
-    <h1 class="headline" data-kinetic>Journey Across Borders</h1>
-    <p>
-      An interactive p5.js game inspired by my personal experience moving between Brazil, Chile, and the United States. 
-      It explores how crossing borders shapes identity, culture, and belonging through playful narrative levels.
-    </p>
+      <h1 class="project-title">
+        Journey Across<br>
+        Borders.
+      </h1>
 
-    <!-- Play Button -->
-    <a href="https://editor.p5js.org/victoriagodinho/full/XJnKhDjTh" target="_blank" rel="noopener noreferrer" class="btn-live">▶ Play the Full Game</a>
+      <p class="project-subtitle">
+        A personal exploration of migration, cultural identity,
+        and belonging through an interactive game.
+      </p>
 
-    <!-- Video -->
-    <div class="video-frame">
-      <video controls playsinline muted loop poster="../media/p5-thumbnail.jpg">
-        <source src="../media/journey.MOV" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+      <div class="project-intro">
+
+        <div class="project-description">
+
+          <p>
+            Journey Across Borders is an interactive p5.js game
+            inspired by my personal experience living in Brazil,
+            Chile, and the United States.
+          </p>
+
+          <p>
+            Through three culturally inspired levels, the game
+            translates my experiences of migration and adaptation
+            into playful mechanics, visual environments, and
+            personal memories.
+          </p>
+
+          <a
+            href="https://editor.p5js.org/victoriagodinho/full/XJnKhDjTh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            Play the full game ↗
+          </a>
+
+        </div>
+
+        <div class="project-meta">
+
+          <div>
+            <span class="meta-label">Context</span>
+            <div class="meta-value">
+              Parsons School of Design
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Role</span>
+            <div class="meta-value">
+              Designer & Creative Coder
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Tools</span>
+            <div class="meta-value">
+              p5.js<br>
+              JavaScript
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Deliverable</span>
+            <div class="meta-value">
+              Interactive Web Game
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- GAMEPLAY -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        01 / Gameplay
+      </div>
+
+      <h2 class="section-title">
+        Journey through the game.
+      </h2>
+
+      <figure class="media-card">
+
+        <div class="media-frame">
+
+          <video
+            controls
+            playsinline
+            loop
+            preload="metadata"
+            poster="../media/p5-thumbnail.jpg"
+          >
+            <source src="../media/journey.MOV">
+
+            Your browser does not support the video tag.
+          </video>
+
+        </div>
+
+        <figcaption class="media-caption">
+
+          <div class="media-category">
+            Game Documentation
+          </div>
+
+          <h3>Gameplay Demo</h3>
+
+          <p>
+            A walkthrough of the game's interactive mechanics,
+            visual environments, and level transitions.
+          </p>
+
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- LEVEL DESIGN -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        02 / Level Design
+      </div>
+
+      <h2 class="section-title">
+        Three places. Three worlds.
+      </h2>
+
+      <p class="section-description">
+        Each level draws from personal memories of a place
+        I have lived, using distinct color palettes,
+        cultural references, and visual environments.
+      </p>
+
+      <div class="levels-grid">
+
+        <!-- BRAZIL -->
+
+        <figure class="level-card">
+
+          <div class="level-image">
+
+            <img
+              src="../media/p5-thumbnail.jpg"
+              alt="Brazil level with colorful beaches and a soccer ball avatar"
+              loading="lazy"
+            >
+
+          </div>
+
+          <figcaption class="level-caption">
+
+            <div class="level-number">
+              Level 01
+            </div>
+
+            <h3>Brazil</h3>
+
+            <p>
+              Vibrant beach colors and a soccer ball
+              avatar inspired by Brazilian culture.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+
+        <!-- CHILE -->
+
+        <figure class="level-card">
+
+          <div class="level-image">
+
+            <img
+              src="../media/chile.jpg"
+              alt="Chile level inspired by the snowy Andes mountains"
+              loading="lazy"
+            >
+
+          </div>
+
+          <figcaption class="level-caption">
+
+            <div class="level-number">
+              Level 02
+            </div>
+
+            <h3>Chile</h3>
+
+            <p>
+              Cool colors and snowy landscapes inspired
+              by the Andes mountains, where I used to ski.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+
+        <!-- UNITED STATES -->
+
+        <figure class="level-card">
+
+          <div class="level-image">
+
+            <img
+              src="../media/usa.jpg"
+              alt="United States level featuring New York City landmarks"
+              loading="lazy"
+            >
+
+          </div>
+
+          <figcaption class="level-caption">
+
+            <div class="level-number">
+              Level 03
+            </div>
+
+            <h3>United States</h3>
+
+            <p>
+              Urban illustrations and complementary
+              purple and green tones inspired by
+              New York City.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="project-bottom">
+
+      <a
+        href="../index.html#works"
+        class="project-link"
+      >
+        ← Back to all projects
+      </a>
+
+      <a
+        href="https://editor.p5js.org/victoriagodinho/full/XJnKhDjTh"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-link"
+      >
+        Play Journey Across Borders ↗
+      </a>
+
     </div>
-    <p class="subcopy" style="text-align:center; margin-top: 12px;">
-      A short gameplay demo showcasing the game’s interactive storytelling and visual transitions.
-    </p>
-  </section>
 
-  <!-- Description -->
-  <div class="content-section">
-    <h2>Description</h2>
-    <p>
-      <strong>Journey Across Borders</strong> is a reflective interactive game that mirrors my personal story of migration and adaptation. 
-      Created with <em>p5.js</em>, it invites players to navigate different symbolic environments that represent my experiences growing up in Brazil, 
-      living in Chile, and settling in New York City. Each level combines playful mechanics and visual metaphors to explore themes of belonging and identity.
-    </p>
-
-    <h2>Design Process</h2>
-    <p>
-      The game unfolds across three levels, each inspired by a place I’ve lived. 
-      The first level, Brazil, features vibrant beach tones and a soccer ball avatar, a nod to national culture. 
-      The second, Chile, shifts into cool snowy hues referencing the Cordillera de los Andes. 
-      The final, USA, combines urban doodles of New York City landmarks with complementary purple and green tones 
-      to capture the city’s rhythm and multicultural pulse.
-    </p>
-  </div>
-
-  <!-- Gallery -->
-  <section class="gallery-section">
-    <div class="gallery-block">
-      <img src="../media/p5-thumbnail.jpg" alt="Level 1 - Brazil">
-      <p class="caption">Level 1 - Brazil: Bright beaches and a floating soccer ball avatar.</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/chile.jpg" alt="Level 2 - Chile">
-      <p class="caption">Level 2 - Chile: Snowy mountains inspired by the Andes where I used to ski.</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/usa.jpg" alt="Level 3 - USA">
-      <p class="caption">Level 3 - USA: A colorful, bustling environment inspired by New York City.</p>
-    </div>
-  </section>
-
-  <!-- Back Button -->
-  <div class="back-row">
-    <a href="../index.html#works" class="btn">← Back to Works</a>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    © <span id="year"></span> Creative Technologist · UX Designer: Built with p5.js and web animation for interactive storytelling.
-  </footer>
+  </main>
 
   <script src="../js/script.js"></script>
-  <script>
-    /* Reveal-on-scroll animation for gallery blocks */
-    const blocks = document.querySelectorAll('.gallery-block');
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    blocks.forEach(b => obs.observe(b));
-  </script>
+
 </body>
 </html>
+
