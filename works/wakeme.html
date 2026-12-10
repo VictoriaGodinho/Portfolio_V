@@ -1,376 +1,926 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Beauty Blog — Editorial UX Design</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wake Me — Victoria Godinho</title>
+
   <link rel="stylesheet" href="../css/style.css">
+
   <style>
-    /* --- Compact Project Intro --- */
-    .project-intro {
-      max-width: 920px;
-      margin: 100px auto 36px;
-      text-align: center;
-      padding: 0 20px;
+
+    /* PROJECT LAYOUT */
+
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw, 1200px));
+      margin: 0 auto;
     }
-    .project-intro h1 {
-      font-size: clamp(42px, 6vw, 72px);
+
+    .project-hero {
+      padding: 170px 0 100px;
+    }
+
+    .project-kicker {
+      color: var(--accent, #aaa);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      margin-bottom: 24px;
+    }
+
+    .project-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(60px, 10vw, 140px);
       font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    .project-intro p {
-      color: var(--muted);
-      font-size: clamp(16px, 1.2vw, 18px);
-      line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto 22px;
+      line-height: .95;
+      letter-spacing: -.055em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
     }
 
-    /* Video */
-    .video-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 50px;
-      width: 100%;
-    }
-    .video-frame video {
-      width: 100%;
-      max-width: 920px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      background: rgba(255,255,255,.04);
-      transition: transform .4s var(--ease-std), box-shadow .4s var(--ease-std);
-    }
-    .video-frame video:hover {
-      transform: scale(1.015);
-      box-shadow: 0 30px 80px rgba(165,139,255,.15);
+    .project-subtitle {
+      max-width: 750px;
+      color: var(--muted, #aaa);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.5;
+      margin: 0;
     }
 
-    /* Text Sections */
-    .content-section {
-      max-width: 850px;
-      margin: 48px auto 12px;
-      padding: 0 24px;
-    }
-    .content-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      margin-top: 36px;
-      margin-bottom: 10px;
-    }
-    .content-section p {
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.7;
-    }
-
-    /* Process Grid */
-    .process-grid {
-      max-width: 1100px;
-      margin: 32px auto 80px;
-      padding: 0 24px;
+    .project-intro {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1.45fr .55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .project-description p,
+    .section-description p {
+      color: var(--muted, #aaa);
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      color: var(--muted, #aaa);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink, #fff);
+      line-height: 1.6;
+    }
+
+    /* PROJECT SECTIONS */
+
+    .project-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .section-number {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent, #aaa);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
+    }
+
+    .section-description {
+      max-width: 800px;
+      margin-bottom: 48px;
+    }
+
+    /* HERO VIDEO */
+
+    .video-frame {
+      margin-top: 48px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--line, #333);
+      background: #000;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* PROCESS GRID */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
     }
 
     .process-item {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
     }
 
     .process-item img,
     .process-item video {
+      display: block;
       width: 100%;
       aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.35);
-      background: rgba(255,255,255,.04);
+      object-fit: contain;
+      background: #000;
     }
 
     .process-caption {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
+      padding: 24px;
       margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
     }
 
-    /* Smooth reveal gallery */
+    .process-caption strong {
+      display: inline-block;
+      color: var(--ink, #fff);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* FINAL GAME GALLERY */
+
     .gallery-section {
-      width: 100%;
-      overflow: hidden;
-      padding: 22px 0 80px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
     }
 
     .gallery-block {
-      position: relative;
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .gallery-block:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-block img {
+      display: block;
       width: 100%;
-      margin: 0 auto 42px;
-      max-width: 1200px;
+      height: auto;
+    }
+
+    .gallery-block .caption {
+      padding: 18px 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    /* PROJECT NAVIGATION */
+
+    .project-bottom {
+      padding: 70px 0 100px;
+      border-top: 1px solid var(--line, #333);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      padding: 0 20px;
+      gap: 24px;
     }
 
-    .gallery-block img,
-    .gallery-block video {
-      width: 100%;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      color: var(--ink, #fff);
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s ease;
     }
 
-    .gallery-block.visible img,
-    .gallery-block.visible video {
-      opacity: 1;
-      transform: translateY(0);
+    .project-link:hover {
+      background: var(--card, #222);
+      border-color: var(--accent, #aaa);
+      transform: translateY(-3px);
     }
 
-    .caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16.5px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s var(--ease-std) .15s, transform 1s var(--ease-std) .15s;
-    }
+    /* RESPONSIVE */
 
-    .gallery-block.visible .caption {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    @media (max-width: 600px) {
 
-    .back-row {
-      text-align: center;
-      margin: 80px 0 90px;
-    }
+      .project-container {
+        width: calc(100% - 36px);
+      }
 
-    @media (max-width: 700px) {
-      .process-grid {
+      .project-hero {
+        padding: 120px 0 65px;
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .project-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-section {
+        padding: 65px 0;
+      }
+
+      .process-grid,
+      .gallery-section {
         grid-template-columns: 1fr;
       }
+
+      .gallery-block:first-child {
+        grid-column: auto;
+      }
+
+      .section-description {
+        margin-bottom: 32px;
+      }
+
+      .process-caption {
+        padding: 18px;
+      }
+
     }
+
   </style>
+
 </head>
 
 <body>
 
-  <!-- Background layers -->
+  <!-- BACKGROUND LAYERS -->
+
   <div class="bg-orbs" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- NAVIGATION -->
+
   <header>
+
     <nav class="nav">
-      <div class="logo">CT · <span>UX</span></div>
+
+      <div class="logo">
+        CT · <span>UX</span>
+      </div>
+
       <div>
         <a href="../index.html">Home</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#works" class="active">Works</a>
         <a href="../index.html#contact" class="btn-ghost">Contact</a>
       </div>
+
     </nav>
+
   </header>
 
-  <!-- Project Intro -->
-  <section class="project-intro">
-    <h1 class="headline" data-kinetic>Wake me</h1>
-    <p>
-      Wake Me is a psychological narrative game built collaboratively in Unity that transforms cleaning mechanics into a metaphor for guilt, burnout, and loss of control. The player explores fragmented domestic spaces inside the mind of a character who has fallen into a coma after a household accident. As the player cleans, the environment slowly becomes unstable, turning ordinary tasks into emotionally uncomfortable interactions. The goal of the game is not only to clean the environment, but to gradually unfold the story and understand what happened to the character exploring different spaces and observing details.
-    </p>
+  <main class="project-container">
 
-    <div class="video-frame">
-      <video controls playsinline muted loop poster="../media/wakemecover.png">
-        <source src="../media/Wakeme.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </section>
+    <!-- HERO -->
 
-  <!-- Description / Concept / Process -->
-  <div class="content-section">
+    <section class="project-hero">
 
-    <h2>Concept</h2>
+      <div class="project-kicker">
+        Game Design · Narrative Design · Creative Technology
+      </div>
 
-    <p>
-      The project began with a simple question:
-      <strong>What happens when a task normally associated with control and order becomes impossible to complete?</strong>
-    </p>
+      <h1 class="project-title">Wake Me.</h1>
 
-    <p>
-      I explored how familiar maintenance behaviors could be recontextualized to create discomfort, tension, and emotional instability instead of satisfaction. Rather than reinforcing progress through traditional gameplay rewards, the system gradually disrupts the player’s sense of control using repetition, sound, pacing, and environmental resistance.
-    </p>
+      <p class="project-subtitle">
+        A psychological narrative game exploring guilt,
+        burnout, and the loss of control through everyday
+        interactions.
+      </p>
 
-    <h2>My Role</h2>
+      <div class="project-intro">
 
-    <p>
-      I led narrative development, environmental storytelling direction, 2D visual assets, audio direction, and the design of the game’s introductory experience. I also collaborated closely with other environment artists, programmers, animators, and technical artists to help align the tone of the game across mechanics, visuals, and sound.
-    </p>
+        <div class="project-description">
 
-    <h2>Process</h2>
+          <p>
+            Wake Me is a psychological narrative game built
+            collaboratively in Unity that transforms cleaning
+            mechanics into a metaphor for guilt, burnout,
+            and loss of control.
+          </p>
 
-    <p>
-      The development of Wake Me began with early narrative sketches and story mapping, which helped us define the emotional progression of the game and how the story would gradually unfold through interaction.
-    </p>
+          <p>
+            The player explores fragmented domestic spaces
+            inside the mind of a character who has fallen
+            into a coma after a household accident. As the
+            player cleans, the environment slowly becomes
+            unstable, turning ordinary tasks into emotionally
+            uncomfortable interactions.
+          </p>
 
-    <p>
-      We then created storyboards to visualize key moments, transitions, and player interactions before developing them inside Unity.
-    </p>
+          <p>
+            Through exploring different spaces and observing
+            environmental details, the player gradually
+            uncovers the story and begins to understand
+            what happened to the character.
+          </p>
 
-    <p>
-      Over six weeks of development, we continuously playtested the game and refined the experience based on player behavior and feedback. These sessions helped us evaluate pacing, interaction clarity, environmental cues, and whether the intended emotional tension was being communicated effectively.
-    </p>
+        </div>
 
-  </div>
+        <div class="project-meta">
 
-  <!-- Process Grid -->
-  <section class="process-grid">
+          <div>
+            <span class="meta-label">Project</span>
+            <div class="meta-value">
+              Collaborative Academic Game
+            </div>
+          </div>
 
-    <div class="process-item">
-      <img
-        src="../media/WakeMeSketches.png"
-        alt="Early narrative sketches for Wake Me"
+          <div>
+            <span class="meta-label">Role</span>
+            <div class="meta-value">
+              Narrative &amp; Visual Designer
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Institution</span>
+            <div class="meta-value">
+              Parsons School of Design
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Timeline</span>
+            <div class="meta-value">
+              Spring 2026 · 6 Weeks
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Tools</span>
+            <div class="meta-value">
+              Unity
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Responsibilities</span>
+
+            <div class="meta-value">
+              Narrative Development<br>
+              Environmental Storytelling<br>
+              2D Visual Assets<br>
+              Audio Direction<br>
+              Introductory Experience
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MAIN GAME VIDEO -->
+
+      <div class="video-frame">
+
+        <video
+          controls
+          playsinline
+          muted
+          loop
+          preload="metadata"
+          poster="../media/wakemecover.png"
+        >
+
+          <source
+            src="../media/Wakeme.mp4"
+            type="video/mp4"
+          >
+
+          Your browser does not support the video tag.
+
+        </video>
+
+      </div>
+
+    </section>
+
+    <!-- CONCEPT -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        01 / Concept
+      </div>
+
+      <h2 class="section-title">
+        When order becomes impossible.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The project began with a simple question:
+          <strong>
+            What happens when a task normally associated
+            with control and order becomes impossible
+            to complete?
+          </strong>
+        </p>
+
+        <p>
+          I explored how familiar maintenance behaviors
+          could be recontextualized to create discomfort,
+          tension, and emotional instability instead
+          of satisfaction.
+        </p>
+
+        <p>
+          The system
+          gradually disrupts the player's sense of
+          control using repetition, sound, pacing,
+          and environmental resistance.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- MY ROLE -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        02 / My Role
+      </div>
+
+      <h2 class="section-title">
+        Narrative, visuals &amp; sound.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          I led narrative development, environmental
+          storytelling direction, 2D visual assets,
+          audio direction, and the design of the
+          game's introductory experience.
+        </p>
+
+        <p>
+          I also collaborated closely with other
+          environment artists, programmers, animators,
+          and technical artists to help align the
+          tone of the game across mechanics, visuals,
+          and sound.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- DEVELOPMENT PROCESS -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        03 / Process
+      </div>
+
+      <h2 class="section-title">
+        From story to interaction.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The development of Wake Me began with early
+          narrative sketches and story mapping, which
+          helped us define the emotional progression
+          of the game and how the story would gradually
+          unfold through interaction.
+        </p>
+
+        <p>
+          We then created storyboards to visualize
+          key moments, transitions, and player
+          interactions before developing them
+          inside Unity.
+        </p>
+
+        <p>
+          Over six weeks of development, we continuously
+          playtested the game and refined the experience
+          based on player behavior and feedback.
+          These sessions helped us evaluate pacing,
+          interaction clarity, environmental cues,
+          and whether the intended emotional tension
+          was being communicated effectively.
+        </p>
+
+      </div>
+
+      <div class="process-grid">
+
+        <!-- STORY DEVELOPMENT -->
+
+        <figure class="process-item">
+
+          <img
+            src="../media/WakeMeSketches.png"
+            alt="Early narrative sketches for Wake Me"
+            loading="lazy"
+          >
+
+          <figcaption class="process-caption">
+
+            <strong>Story Development</strong><br>
+
+            Early sketches exploring the storyline,
+            environment, and emotional progression
+            of the game.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- STORYBOARD -->
+
+        <figure class="process-item">
+
+          <img
+            src="../media/WakeMeStoryboard.png"
+            alt="Storyboard for Wake Me"
+            loading="lazy"
+          >
+
+          <figcaption class="process-caption">
+
+            <strong>Storyboard</strong><br>
+
+            Visualizing key moments, transitions,
+            and interactions before developing
+            them in Unity.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- PLAYTESTING -->
+
+        <figure class="process-item">
+
+          <video
+            controls
+            playsinline
+            muted
+            preload="metadata"
+          >
+
+            <source
+              src="../media/WakeMeTesting1.MOV"
+              type="video/quicktime"
+            >
+
+            Your browser does not support the video tag.
+
+          </video>
+
+          <figcaption class="process-caption">
+
+            <strong>Playtesting</strong><br>
+
+            Observing how players understood the
+            interactions, pacing, and environmental cues.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- ITERATION -->
+
+        <figure class="process-item">
+
+          <video
+            controls
+            playsinline
+            muted
+            preload="metadata"
+          >
+
+            <source
+              src="../media/WakeMeTesting2.MOV"
+              type="video/quicktime"
+            >
+
+            Your browser does not support the video tag.
+
+          </video>
+
+          <figcaption class="process-caption">
+
+            <strong>Iteration</strong><br>
+
+            Refining the experience through repeated
+            testing and feedback throughout development.
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- FINAL GAME -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        04 / Final Game
+      </div>
+
+      <h2 class="section-title">
+        Inside Wake Me.
+      </h2>
+
+      <div class="gallery-section">
+
+        <!-- SCENE 01 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe1.png"
+            alt="Wake Me Scene 1"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 01
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 02 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe2.png"
+            alt="Wake Me Scene 2"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 02
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 03 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe3.png"
+            alt="Wake Me Scene 3"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 03
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 04 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe4.png"
+            alt="Wake Me Scene 4"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 04
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 05 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe5.png"
+            alt="Wake Me Scene 5"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 05
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 06 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe6.png"
+            alt="Wake Me Scene 6"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 06
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 07 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe7.png"
+            alt="Wake Me Scene 7"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 07
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 08 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe8.png"
+            alt="Wake Me Scene 8"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 08
+          </figcaption>
+
+        </figure>
+
+        <!-- SCENE 09 -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/WakeMe9.png"
+            alt="Wake Me Scene 9"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+            Scene 09
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- REFLECTION -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        05 / Reflection
+      </div>
+
+      <h2 class="section-title">
+        Designing through emotion.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          Wake Me deepened my understanding of how
+          interaction systems themselves can communicate
+          emotion without relying heavily on explicit
+          narrative exposition.
+        </p>
+
+        <p>
+          The project strengthened my interest in
+          storytelling, environmental narrative,
+          and designing experiences that use interaction
+          to shape emotional perception.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="project-bottom">
+
+      <a
+        href="../index.html#works"
+        class="project-link"
       >
-      <p class="process-caption">
-        <strong>Story Development</strong><br>
-        Early sketches exploring the storyline, environment, and emotional progression of the game.
-      </p>
+        ← Back to all projects
+      </a>
+
     </div>
 
-    <div class="process-item">
-      <img
-        src="../media/WakeMeStoryboard.png"
-        alt="Storyboard for Wake Me"
-      >
-      <p class="process-caption">
-        <strong>Storyboard</strong><br>
-        Visualizing key moments, transitions, and interactions before developing them in Unity.
-      </p>
-    </div>
+  </main>
 
-    <div class="process-item">
-      <video controls playsinline muted>
-        <source src="../media/WakeMeTesting1.MOV" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <p class="process-caption">
-        <strong>Playtesting</strong><br>
-        Observing how players understood the interactions, pacing, and environmental cues.
-      </p>
-    </div>
+  <!-- FOOTER -->
 
-    <div class="process-item">
-      <video controls playsinline muted>
-        <source src="../media/WakeMeTesting2.MOV" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <p class="process-caption">
-        <strong>Iteration</strong><br>
-        Refining the experience through repeated testing and feedback throughout development.
-      </p>
-    </div>
-
-  </section>
-
-  <!-- Reflection -->
-  <div class="content-section">
-
-    <h2>Reflection</h2>
-
-    <p>
-      Wake Me deepened my understanding of how interaction systems themselves can communicate emotion without relying heavily on explicit narrative exposition. The project deepened my interest in storytelling, environmental narrative, and designing experiences that use interaction to shape emotional perception.
-    </p>
-
-  </div>
-
-  <!-- Final Gallery -->
-  <section class="gallery-section">
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe1.png" alt="Wake Me Scene 1">
-      <p class="caption">Scene 1</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe2.png" alt="Wake Me Scene 2">
-      <p class="caption">Scene 2</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe3.png" alt="Wake Me Scene 3">
-      <p class="caption">Scene 3</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe4.png" alt="Wake Me Scene 4">
-      <p class="caption">Scene 4</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe5.png" alt="Wake Me Scene 5">
-      <p class="caption">Scene 5</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe6.png" alt="Wake Me Scene 6">
-      <p class="caption">Scene 6</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe7.png" alt="Wake Me Scene 7">
-      <p class="caption">Scene 7</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe8.png" alt="Wake Me Scene 8">
-      <p class="caption">Scene 8</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/WakeMe9.png" alt="Wake Me Scene 9">
-      <p class="caption">Scene 9</p>
-    </div>
-
-  </section>
-
-  <!-- Back Button -->
-  <div class="back-row">
-    <a href="../index.html#works" class="btn">← Back to Works</a>
-  </div>
-
-  <!-- Footer -->
   <footer>
-    © <span id="year"></span> Creative Technologist · UX Designer: Built with semantic HTML, CSS variables, and vanilla JS motion.
+    © <span id="year"></span>
+    Creative Technologist · UX Designer:
+    Built with semantic HTML, CSS variables,
+    and vanilla JS motion.
   </footer>
+
+  <!-- SCRIPTS -->
 
   <script src="../js/script.js"></script>
 
   <script>
-    const blocks = document.querySelectorAll('.gallery-block');
 
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
+    // Pause other videos when a new video starts.
+
+    const wakeVideos = document.querySelectorAll(
+      ".project-container video"
+    );
+
+    wakeVideos.forEach(video => {
+
+      video.addEventListener("play", () => {
+
+        wakeVideos.forEach(otherVideo => {
+
+          if (otherVideo !== video) {
+            otherVideo.pause();
+          }
+
+        });
+
       });
-    }, { threshold: 0.3 });
 
-    blocks.forEach(b => obs.observe(b));
+    });
+
   </script>
 
 </body>
 </html>
+
