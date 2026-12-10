@@ -1,411 +1,817 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Beauty Blog — Editorial UX Design</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Beauty Blog — Victoria Godinho</title>
+
+  <meta name="description" content="A responsive editorial web experience focused on readability, visual hierarchy, and digital beauty content.">
+
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* --- Compact Project Intro --- */
-    .project-intro {
-      max-width: 920px;
-      margin: 100px auto 36px;
+
+    /* GENERAL PROJECT LAYOUT */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw, 1200px));
+      margin: 0 auto;
+    }
+
+    .project-container section {
+      min-height: unset;
+      display: block;
+      place-items: unset;
+    }
+
+    /* PROJECT HERO */
+
+    .project-container .project-hero {
+      padding: 170px 0 100px;
+    }
+
+    .project-kicker {
+      color: var(--accent, #aaa);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      margin-bottom: 24px;
       text-align: center;
-      padding: 0 20px;
     }
 
-    .project-intro h1 {
-      font-size: clamp(42px, 6vw, 72px);
+    .project-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(60px, 10vw, 140px);
       font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 12px;
+      line-height: .95;
+      letter-spacing: -.055em;
+      margin: 0 auto 24px;
+      color: var(--ink, #fff);
+      text-align: center;
     }
 
-    .project-intro p {
-      color: var(--muted);
-      font-size: clamp(16px, 1.2vw, 18px);
-      line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto 22px;
+    .project-subtitle {
+      max-width: 800px;
+      color: var(--muted, #aaa);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.5;
+      margin: 0 auto;
+      text-align: center;
     }
 
-    /* Live button */
+    .project-intro {
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .project-description p,
+    .section-description p {
+      color: var(--muted, #aaa);
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT METADATA */
+
+    .project-meta {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      color: var(--muted, #aaa);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink, #fff);
+      line-height: 1.6;
+    }
+
+    /* LIVE PROJECT BUTTON */
+
     .btn-live {
-      display: inline-block;
-      margin-bottom: 28px;
-      padding: 12px 28px;
-      border-radius: 999px;
-      background: linear-gradient(90deg,#ff8bd1,#a58bff);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 15px 28px;
+
+      background: linear-gradient(
+        90deg,
+        #ff8bd1,
+        #a58bff
+      );
+
       color: #fff;
       text-decoration: none;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: .3px;
-      transition: transform .25s var(--ease-std), box-shadow .25s var(--ease-std);
-      box-shadow: 0 12px 30px rgba(165,139,255,.18);
+      border-radius: 50px;
+
+      box-shadow: 0 12px 30px rgba(165, 139, 255, .18);
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
     }
 
     .btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(165,139,255,.24);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(165, 139, 255, .3);
     }
 
-    /* Video */
+    /* HERO VIDEO */
+
     .video-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 50px;
+      margin-top: 48px;
       width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--line, #333);
+      background: #000;
     }
 
     .video-frame video {
+      display: block;
       width: 100%;
-      max-width: 920px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      background: rgba(255,255,255,.04);
-      transition: transform .4s var(--ease-std), box-shadow .4s var(--ease-std);
+      height: auto;
     }
 
-    .video-frame video:hover {
-      transform: scale(1.015);
-      box-shadow: 0 30px 80px rgba(165,139,255,.15);
-    }
-
-    /* Text Sections */
-    .content-section {
-      max-width: 850px;
-      margin: 48px auto 12px;
-      padding: 0 24px;
-    }
-
-    .content-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      margin-top: 36px;
-      margin-bottom: 10px;
-    }
-
-    .content-section p {
-      color: var(--muted);
-      font-size: 18px;
+    .media-caption {
+      padding: 18px 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
       line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
+      background: var(--card, #151515);
     }
 
-    /* Wireframe Section */
-    .wireframe-section {
-      max-width: 900px;
-      margin: 34px auto 72px;
-      padding: 0 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* PROJECT SECTIONS */
+
+    .project-container .project-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line, #333);
     }
 
-    .wireframe-section img {
-      width: 78%;
-      max-width: 720px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+    .section-number {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent, #aaa);
+      margin-bottom: 16px;
     }
 
-    .wireframe-section.visible img {
-      opacity: 1;
-      transform: translateY(0);
+    .section-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
     }
 
-    .wireframe-caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(16px);
-      transition:
-        opacity 1s var(--ease-std) .15s,
-        transform 1s var(--ease-std) .15s;
+    .section-description {
+      max-width: 800px;
+      margin-bottom: 40px;
     }
 
-    .wireframe-section.visible .wireframe-caption {
-      opacity: 1;
-      transform: translateY(0);
+    .section-description:last-child {
+      margin-bottom: 0;
     }
 
-    /* Final Gallery */
-    .gallery-section {
-      width: 100%;
+    /* WIREFRAMES */
+
+    .wireframe-card {
+      margin: 0;
       overflow: hidden;
-      padding: 22px 0 80px;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .wireframe-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(24px, 5vw, 60px);
+      background: rgba(128, 128, 128, .04);
+    }
+
+    .wireframe-image img {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    /* FINAL DESIGN GALLERY */
+
+    .gallery-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
 
     .gallery-block {
-      position: relative;
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .gallery-block img {
+      display: block;
       width: 100%;
-      margin: 0 auto 42px;
-      max-width: 1200px;
+      height: auto;
+    }
+
+    .gallery-block .caption {
+      padding: 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .gallery-block .caption strong {
+      display: block;
+      color: var(--ink, #fff);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* REFLECTION */
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 50px;
+      align-items: start;
+    }
+
+    .reflection-grid h3 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 26px;
+      color: var(--ink, #fff);
+      letter-spacing: -.025em;
+      margin: 0 0 20px;
+    }
+
+    .reflection-grid p {
+      font-size: 16px;
+      color: var(--muted, #aaa);
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT NAVIGATION */
+
+    .project-bottom {
+      padding: 70px 0 100px;
+      border-top: 1px solid var(--line, #333);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      padding: 0 20px;
+      flex-wrap: wrap;
+      gap: 24px;
     }
 
-    .gallery-block img,
-    .gallery-block video {
-      width: 100%;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      color: var(--ink, #fff);
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s ease;
     }
 
-    .gallery-block.visible img,
-    .gallery-block.visible video {
-      opacity: 1;
-      transform: translateY(0);
+    .project-link:hover {
+      background: var(--card, #222);
+      border-color: var(--accent, #aaa);
+      transform: translateY(-3px);
     }
 
-    .caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16.5px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(16px);
-      transition:
-        opacity 1s var(--ease-std) .15s,
-        transform 1s var(--ease-std) .15s;
-    }
+    /* RESPONSIVE */
 
-    .gallery-block.visible .caption {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    @media (max-width: 900px) {
 
-    .back-row {
-      text-align: center;
-      margin: 80px 0 90px;
-    }
-
-    @media (max-width: 700px) {
-      .wireframe-section img {
-        width: 100%;
+      .reflection-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
       }
+
     }
+
+    @media (max-width: 600px) {
+
+      .project-container {
+        width: calc(100% - 36px);
+      }
+
+      .project-container .project-hero {
+        padding: 120px 0 65px;
+      }
+
+      .project-title {
+        font-size: clamp(44px, 12vw, 72px);
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .project-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-container .project-section {
+        padding: 65px 0;
+      }
+
+      .section-description {
+        margin-bottom: 32px;
+      }
+
+      .wireframe-image {
+        padding: 18px;
+      }
+
+      .gallery-block .caption,
+      .media-caption {
+        padding: 18px;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
 
-  <!-- Background layers -->
+  <!-- BACKGROUND LAYERS -->
+
   <div class="bg-orbs" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- NAVIGATION -->
+
   <header>
+
     <nav class="nav">
-      <div class="logo">CT · <span>UX</span></div>
+
+      <div class="logo">
+        CT · <span>UX</span>
+      </div>
+
       <div>
         <a href="../index.html">Home</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#works" class="active">Works</a>
         <a href="../index.html#contact" class="btn-ghost">Contact</a>
       </div>
+
     </nav>
+
   </header>
 
-  <!-- Project Intro -->
-  <section class="project-intro">
+  <main class="project-container">
 
-    <h1 class="headline" data-kinetic>Beauty Blog</h1>
+    <!-- HERO -->
 
-    <p>
-      A responsive editorial platform exploring how digital beauty content can feel immersive, readable, and engaging.
-      Designed to balance editorial aesthetics with navigational clarity and long-form reading comfort.
-    </p>
+    <section class="project-hero">
 
-    <!-- Live Project Button -->
-    <a
-      href="https://victoriagodinho.github.io/BeautyBlog/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-live">
-      View Live Project
-    </a>
+      <div class="project-kicker">
+        UX/UI Design · Editorial Design · Web Development
+      </div>
 
-    <div class="video-frame">
-      <video controls playsinline muted loop poster="../media/beauty.png">
-        <source src="../media/beautyblog-demo.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
+      <h1 class="project-title">
+        Beauty Blog.
+      </h1>
 
-    <p class="subcopy" style="text-align:center; margin-top: 8px;">
-      A short walkthrough of the Beauty Blog layout, smooth scroll, and interactive transitions.
-    </p>
+      <p class="project-subtitle">
+        A responsive editorial platform exploring how
+        digital beauty content can feel immersive,
+        readable, and engaging.
+      </p>
 
-  </section>
+      <div class="project-intro">
 
+        <div class="project-description">
 
-  <!-- DESCRIPTION -->
-  <div class="content-section">
+          <p>
+            Beauty Blog is a responsive editorial web
+            experience focused on readability, visual
+            pacing, and immersive content consumption.
+          </p>
 
-    <h2>Description</h2>
+          <p>
+            It uses clear navigation, typographic hierarchy,
+            and image-led content to create an experience
+            that feels personal yet polished, similar to
+            a digital beauty magazine.
+          </p>
 
-    <p>
-      <strong>Beauty Blog</strong> is a responsive editorial web experience focused on readability, visual pacing, and immersive content consumption.
-      It uses clear navigation, typographic hierarchy, and image-led content to create an experience that feels personal yet polished, similar to a digital beauty magazine.
-    </p>
+          <a
+            href="https://victoriagodinho.github.io/BeautyBlog/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-live"
+          >
+            View Live Project ↗
+          </a>
 
+        </div>
+
+        <div class="project-meta">
+
+          <div>
+            <span class="meta-label">Project</span>
+            <div class="meta-value">
+              Responsive Editorial Website
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Role</span>
+            <div class="meta-value">
+              UX/UI Designer &amp; Web Developer
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Tools</span>
+            <div class="meta-value">
+              HTML, CSS, JavaScript
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Focus</span>
+            <div class="meta-value">
+              Editorial Design<br>
+              Information Architecture<br>
+              Visual Hierarchy<br>
+              Responsive Design
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MAIN PROJECT VIDEO -->
+
+      <div class="video-frame">
+
+        <video
+          controls
+          playsinline
+          muted
+          loop
+          preload="metadata"
+          poster="../media/beauty.png"
+        >
+
+          <source
+            src="../media/beautyblog-demo.mp4"
+            type="video/mp4"
+          >
+
+          Your browser does not support the video tag.
+
+        </video>
+
+        <p class="media-caption">
+          A short walkthrough of the Beauty Blog layout,
+          smooth scroll, and interactive transitions.
+        </p>
+
+      </div>
+
+    </section>
 
     <!-- CONCEPT -->
-    <h2>Concept</h2>
 
-    <p>
-      The project explores how beauty content can move beyond product-focused presentation and become a more reflective, editorial experience. I wanted the site to feel visually refined while still being easy to scan, navigate, and read across different screen sizes.
-    </p>
+    <section class="project-section">
 
-    <p>
-      The interaction pacing, spacing, and content structure were designed to support slower browsing and encourage users to engage with the content rather than move quickly through dense information.
-    </p>
+      <div class="section-number">
+        01 / Concept
+      </div>
 
 
-    <!-- WIREFRAME INTRO -->
-    <h2>Low-Fidelity Wireframes</h2>
+      <div class="section-description">
 
-    <p>
-      I created low-fidelity wireframes to define the structure of the experience before focusing on visual styling. The sketches helped me establish information hierarchy, navigation patterns, content grouping, and the relationship between the home and contact pages.
-    </p>
+        <p>
+          The project explores how beauty content can
+          move beyond product-focused presentation
+          and become a more reflective, editorial
+          experience. I wanted the site to feel visually
+          refined while still being easy to scan,
+          navigate, and read across different screen sizes.
+        </p>
 
-    <p>
-      This stage also helped me think through how the layout could translate into a flexible responsive system while keeping the content easy to scan and visually balanced.
-    </p>
+        <p>
+          The interaction pacing, spacing, and content
+          structure were designed to support slower
+          browsing and encourage users to engage with
+          the content rather than move quickly through
+          dense information.
+        </p>
 
-  </div>
+      </div>
 
+    </section>
 
-  <!-- WIREFRAME IMAGE -->
-  <section class="wireframe-section">
+    <!-- EARLY WIREFRAMES -->
 
-    <img
-      src="../media/BeautyBlogWireframes.jpg"
-      alt="Low-fidelity wireframes for the Beauty Blog website"
-    >
+    <section class="project-section">
 
-    <p class="wireframe-caption">
-       Mapping page hierarchy, navigation, content cards, and responsive layout decisions before moving into visual design.
-    </p>
+      <div class="section-number">
+        02 / Low-Fidelity Wireframes
+      </div>
 
-  </section>
+      <div class="section-description">
 
+        <p>
+          I created low-fidelity wireframes to define
+          the structure of the experience before
+          focusing on visual styling. The sketches
+          helped me establish information hierarchy,
+          navigation patterns, content grouping,
+          and the relationship between the home
+          and contact pages.
+        </p>
 
-  <!-- DESIGN PROCESS -->
-  <div class="content-section">
+        <p>
+          This stage also helped me think through
+          how the layout could translate into a
+          flexible responsive system while keeping
+          the content easy to scan and visually balanced.
+        </p>
 
-    <h2>Design Process</h2>
+      </div>
 
-    <p>
-      After establishing the page structure, I translated the wireframes into a responsive layout using a flexible grid system. I refined spacing, content proportions, and card sizing to maintain a clear hierarchy across different screen sizes.
-    </p>
+      <figure class="wireframe-card">
 
-    <p>
-      Typography and visual styling were then layered onto this structure. Serif headlines create an editorial tone, while clean supporting text improves readability. Soft contrast, neutral tones, and generous whitespace help reduce visual noise and keep attention on the content.
-    </p>
+        <div class="wireframe-image">
 
-    <p>
-      The final system balances visual identity with function: imagery provides personality, typography establishes hierarchy, and the responsive layout keeps the experience consistent across devices.
-    </p>
+          <img
+            src="../media/BeautyBlogWireframes.jpg"
+            alt="Low-fidelity wireframes for the Beauty Blog website"
+            loading="lazy"
+          >
 
+        </div>
+
+        <figcaption class="media-caption">
+
+          Mapping page hierarchy, navigation, content
+          cards, and responsive layout decisions
+          before moving into visual design.
+
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+    <!-- DESIGN PROCESS -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        03 / Design Process
+      </div>
+
+      <div class="section-description">
+
+        <p>
+          After establishing the page structure,
+          I translated the wireframes into a responsive
+          layout using a flexible grid system.
+          I refined spacing, content proportions,
+          and card sizing to maintain a clear hierarchy
+          across different screen sizes.
+        </p>
+
+        <p>
+          Typography and visual styling were then
+          layered onto this structure. Serif headlines
+          create an editorial tone, while clean
+          supporting text improves readability.
+          Soft contrast, neutral tones, and generous
+          whitespace help reduce visual noise and
+          keep attention on the content.
+        </p>
+
+        <p>
+          The final system balances visual identity
+          with function: imagery provides personality,
+          typography establishes hierarchy, and the
+          responsive layout keeps the experience
+          consistent across devices.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- FINAL DESIGN -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        04 / Final Design
+      </div>
+
+      <div class="section-description">
+
+        <p>
+          The final interface translates the early
+          hierarchy and layout decisions into a
+          polished editorial system focused on
+          readability, visual consistency,
+          and responsive behavior.
+        </p>
+
+      </div>
+
+      <div class="gallery-section">
+
+        <!-- HOME PAGE -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/homepage.png"
+            alt="Beauty Blog home page"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>Home Page</strong>
+
+            Editorial card layout and visual
+            content hierarchy.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- CONTACT PAGE -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/contact.png"
+            alt="Beauty Blog contact page"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>Contact Page</strong>
+
+            Maintaining the same typography, spacing,
+            and visual system across secondary pages.
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
 
     <!-- REFLECTION -->
-    <h2>Reflection</h2>
 
-    <p>
-      This project strengthened my understanding of how much of a polished interface depends on decisions made before visual styling begins. Starting with hierarchy and layout gave the final typography, imagery, and spacing a clearer structure to work within.
-    </p>
+    <section class="project-section">
 
-    <p>
-      It also helped me think more intentionally about responsive design as part of the experience rather than as a final technical adjustment. If I continued developing the project, I would test the mobile reading experience more extensively and explore how users move between editorial categories and longer-form content.
-    </p>
-
-  </div>
+      <div class="section-number">
+        05 / Reflection
+      </div>
 
 
-  <!-- FINAL DESIGN -->
-  <div class="content-section">
+      <div class="reflection-grid">
 
-    <h2>Final Design</h2>
+        <div>
 
-    <p>
-      The final interface translates the early hierarchy and layout decisions into a polished editorial system focused on readability, visual consistency, and responsive behavior.
-    </p>
+          <h3>What I learned</h3>
 
-  </div>
+          <p>
+            This project strengthened my understanding
+            of how much of a polished interface depends
+            on decisions made before visual styling
+            begins. Starting with hierarchy and layout
+            gave the final typography, imagery,
+            and spacing a clearer structure to work within.
+          </p>
 
+        </div>
 
-  <!-- FINAL GALLERY -->
-  <section class="gallery-section">
+        <div>
 
-    <div class="gallery-block">
-      <img src="../media/homepage.png" alt="Beauty Blog home page">
-      <p class="caption">
-        Home Page — Editorial card layout and visual content hierarchy.
-      </p>
+          <h3>Future development</h3>
+
+          <p>
+            The project also helped me think more
+            intentionally about responsive design
+            as part of the experience rather than
+            as a final technical adjustment.
+          </p>
+
+          <p>
+            If I continued developing the project,
+            I would test the mobile reading experience
+            more extensively and explore how users
+            move between editorial categories and
+            longer-form content.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="project-bottom">
+
+      <a
+        href="../index.html#works"
+        class="project-link"
+      >
+        ← Back to all projects
+      </a>
+
+      <a
+        href="https://victoriagodinho.github.io/BeautyBlog/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-live"
+        style="margin-top: 0;"
+      >
+        Explore Beauty Blog ↗
+      </a>
+
     </div>
 
-    <div class="gallery-block">
-      <img src="../media/contact.png" alt="Beauty Blog contact page">
-      <p class="caption">
-        Contact Page — Maintaining the same typography, spacing, and visual system across secondary pages.
-      </p>
-    </div>
+  </main>
 
-  </section>
+  <!-- FOOTER -->
 
-
-  <!-- Back Button -->
-  <div class="back-row">
-    <a href="../index.html#works" class="btn">
-      ← Back to Works
-    </a>
-  </div>
-
-
-  <!-- Footer -->
   <footer>
-    © <span id="year"></span> Creative Technologist · UX Designer: Built with semantic HTML, CSS variables, and vanilla JS motion.
+
+    © <span id="year"></span>
+    Creative Technologist · UX Designer:
+    Built with semantic HTML, CSS variables,
+    and vanilla JS motion.
+
   </footer>
 
+  <!-- SCRIPTS -->
 
   <script src="../js/script.js"></script>
 
-  <script>
-    const revealItems = document.querySelectorAll(
-      '.gallery-block, .wireframe-section'
-    );
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-
-    revealItems.forEach(item => obs.observe(item));
-  </script>
-
 </body>
 </html>
+
 
