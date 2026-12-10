@@ -1,268 +1,1200 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Hidden Cost of Engagement — Instagram Ads Project</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Hidden Cost of Engagement — Victoria Godinho</title>
+
+  <meta name="description" content="An interactive web experience exploring the attention economy, Instagram advertising, digital behavior, and interface ethics.">
+
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* --- Compact Project Layout (same as GlowFlow) --- */
-    .project-intro {
-      max-width: 920px;
-      margin: 100px auto 40px;
+
+    /* GENERAL PROJECT LAYOUT */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw, 1200px));
+      margin: 0 auto;
+    }
+
+    .project-container section {
+      min-height: unset;
+      display: block;
+      place-items: unset;
+    }
+
+    /* PROJECT HERO */
+
+    .project-hero {
+      padding: 170px 0 100px;
+    }
+
+    .project-kicker {
+      color: var(--accent, #aaa);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      margin-bottom: 24px;
       text-align: center;
-      padding: 0 20px;
     }
 
-    .project-intro h1 {
-      font-size: clamp(42px, 6vw, 72px);
+    .project-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(46px, 8vw, 108px);
       font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-
-    .project-intro p {
-      color: var(--muted);
-      font-size: clamp(16px, 1.2vw, 18px);
-      line-height: 1.7;
-      max-width: 760px;
+      line-height: .98;
+      letter-spacing: -.055em;
       margin: 0 auto 24px;
+      color: var(--ink, #fff);
+      text-align: center;
+      max-width: 1100px;
     }
 
-    /* Live Project Button */
+    .project-subtitle {
+      max-width: 850px;
+      color: var(--muted, #aaa);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.5;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .project-description p,
+    .section-description p {
+      color: var(--muted, #aaa);
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT METADATA */
+
+    .project-meta {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      color: var(--muted, #aaa);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink, #fff);
+      line-height: 1.6;
+    }
+
+    /* LIVE PROJECT BUTTON */
+
     .btn-live {
-      display: inline-block;
-      margin-bottom: 30px;
-      padding: 12px 28px;
-      background: linear-gradient(90deg,#ff8bd1,#a58bff);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 15px 28px;
+
+      background: linear-gradient(
+        90deg,
+        #ff8bd1,
+        #a58bff
+      );
+
       color: #fff;
       text-decoration: none;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 12px 30px rgba(165, 139, 255, 0.18);
-      border-radius: 25px;
+      border-radius: 50px;
+
+      box-shadow: 0 12px 30px rgba(165, 139, 255, .18);
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
     }
 
     .btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(165, 139, 255, 0.25);
-      border-radius:25px
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(165, 139, 255, .3);
     }
 
-    /* Video Section */
+    /* HERO VIDEO */
+
     .video-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 60px;
+      margin-top: 48px;
       width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--line, #333);
+      background: #000;
     }
 
     .video-frame video {
+      display: block;
       width: 100%;
-      max-width: 920px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      background: rgba(255, 255, 255, 0.04);
-      transition: transform 0.4s var(--ease-std), box-shadow 0.4s var(--ease-std);
-      border-radius: 16px;
+      height: auto;
     }
 
-    .video-frame video:hover {
-      transform: scale(1.015);
-      box-shadow: 0 30px 80px rgba(165, 139, 255, 0.15);
+    .media-caption {
+      padding: 18px 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
+      background: var(--card, #151515);
     }
 
-    /* Content Sections */
-    .content-section {
-      max-width: 850px;
-      margin: 60px auto 20px;
-      padding: 0 24px;
+    /* PROJECT SECTIONS */
+
+    .project-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line, #333);
     }
 
-    .content-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      margin-top: 48px;
-      margin-bottom: 10px;
+    .section-number {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent, #aaa);
+      margin-bottom: 16px;
     }
 
-    .content-section p {
-      color: var(--muted);
-      font-size: 18px;
+    .section-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
+    }
+
+    .section-description {
+      max-width: 800px;
+      margin-bottom: 48px;
+    }
+
+    /* RESEARCH QUESTION */
+
+    .insight-panel {
+      position: relative;
+      overflow: hidden;
+      margin-top: 40px;
+      padding: clamp(32px, 6vw, 75px);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .insight-panel::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      top: -200px;
+      right: -100px;
+
+      background: radial-gradient(
+        circle,
+        rgba(165, 139, 255, .17),
+        transparent 70%
+      );
+
+      pointer-events: none;
+    }
+
+    .insight-label {
+      position: relative;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--accent, #aaa);
+      margin-bottom: 26px;
+    }
+
+    .insight-quote {
+      position: relative;
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(32px, 5.5vw, 68px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -.045em;
+      color: var(--ink, #fff);
+      max-width: 950px;
+      margin: 0 0 28px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        90deg,
+        #ff8bd1,
+        #a58bff
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .insight-description {
+      max-width: 740px;
+      color: var(--muted, #aaa);
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* SIMULATED ENGAGEMENT VALUE */
+
+    .transaction-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .transaction-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 55px);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .transaction-index {
+      display: block;
+      color: var(--accent, #aaa);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: 36px;
+    }
+
+    .transaction-value {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(54px, 9vw, 110px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.065em;
+      margin-bottom: 24px;
+
+      background: linear-gradient(
+        90deg,
+        #ff8bd1,
+        #a58bff
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .transaction-card h3 {
+      font-family: var(--font-display, sans-serif);
+      color: var(--ink, #fff);
+      font-size: 24px;
+      letter-spacing: -.025em;
+      margin: 0 0 12px;
+    }
+
+    .transaction-card p {
+      color: var(--muted, #aaa);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+      max-width: 420px;
+    }
+
+    .data-note {
+      margin-top: 22px;
+      color: var(--muted, #aaa);
+      font-size: 12px;
       line-height: 1.7;
     }
 
-    /* Smooth Reveal Gallery */
+    /* INTERACTION FLOW */
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .flow-card {
+      padding: 32px;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .flow-index {
+      display: block;
+      color: var(--accent, #aaa);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .flow-card h3 {
+      font-family: var(--font-display, sans-serif);
+      color: var(--ink, #fff);
+      font-size: 25px;
+      letter-spacing: -.025em;
+      margin: 0 0 16px;
+    }
+
+    .flow-card p {
+      color: var(--muted, #aaa);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* FINAL EXPERIENCE GALLERY */
+
     .gallery-section {
-      width: 100%;
-      overflow: hidden;
-      padding: 22px 0 80px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
     }
 
     .gallery-block {
-      position: relative;
-      width: 100%;
-      margin: 0 auto 42px;
-      max-width: 1200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 20px;
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .gallery-block:first-child {
+      grid-column: 1 / -1;
     }
 
     .gallery-block img {
+      display: block;
       width: 100%;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+      height: auto;
     }
 
-    .gallery-block.visible img {
-      opacity: 1;
-      transform: translateY(0);
+    .gallery-block .caption {
+      padding: 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
     }
 
-    .caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16.5px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s var(--ease-std) .15s, transform 1s var(--ease-std) .15s;
+    .gallery-block .caption strong {
+      display: block;
+      color: var(--ink, #fff);
+      font-size: 18px;
+      margin-bottom: 8px;
     }
 
-    .gallery-block.visible .caption {
-      opacity: 1;
-      transform: translateY(0);
+    /* REFLECTION */
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 50px;
+      align-items: start;
     }
 
-    .back-row {
-      text-align: center;
-      margin: 80px 0 90px;
+    .reflection-grid h3 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 26px;
+      color: var(--ink, #fff);
+      letter-spacing: -.025em;
+      margin: 0 0 20px;
     }
+
+    .reflection-grid p {
+      font-size: 16px;
+      color: var(--muted, #aaa);
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT NAVIGATION */
+
+    .project-bottom {
+      padding: 70px 0 100px;
+      border-top: 1px solid var(--line, #333);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      color: var(--ink, #fff);
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s ease;
+    }
+
+    .project-link:hover {
+      background: var(--card, #222);
+      border-color: var(--accent, #aaa);
+      transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reflection-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .project-container {
+        width: calc(100% - 36px);
+      }
+
+      .project-hero {
+        padding: 120px 0 65px;
+      }
+
+      .project-title {
+        font-size: clamp(38px, 10vw, 60px);
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .project-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-section {
+        padding: 65px 0;
+      }
+
+      .section-description {
+        margin-bottom: 32px;
+      }
+
+      .transaction-grid,
+      .gallery-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-block:first-child {
+        grid-column: auto;
+      }
+
+      .insight-panel {
+        padding: 30px 24px;
+      }
+
+      .transaction-card {
+        padding: 28px;
+      }
+
+      .transaction-value {
+        font-size: 72px;
+      }
+
+      .gallery-block .caption,
+      .media-caption {
+        padding: 18px;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
-  <!-- Background layers -->
+
+  <!-- BACKGROUND LAYERS -->
+
   <div class="bg-orbs" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- NAVIGATION -->
+
   <header>
+
     <nav class="nav">
-      <div class="logo">CT · <span>UX</span></div>
+
+      <div class="logo">
+        CT · <span>UX</span>
+      </div>
+
       <div>
         <a href="../index.html">Home</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#works" class="active">Works</a>
         <a href="../index.html#contact" class="btn-ghost">Contact</a>
       </div>
+
     </nav>
+
   </header>
 
-  <!-- Title + Video -->
-  <section class="project-intro">
-    <h1 class="headline" data-kinetic>The Hidden Cost of Engagement</h1>
-    <p>
-      An interactive web experience that exposes the hidden economy behind user interactions with Instagram ads
-      where every pause, scroll, and click quietly becomes a transaction of value.
-    </p>
+  <main class="project-container">
 
-    <!-- Live Project Button -->
-    <a href="https://victoriagodinho.github.io/SelfPortrait/" target="_blank" rel="noopener noreferrer" class="btn-live">View Live Project</a>
+    <!-- HERO -->
 
-    <div class="video-frame">
-      <video controls playsinline muted loop poster="../media/ads-thumb.jpg">
-        <source src="../media/ads.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+    <section class="project-hero">
+
+      <div class="project-kicker">
+        Critical Design · Creative Technology · Data Visualization
+      </div>
+
+      <h1 class="project-title">
+        The Hidden Cost of Engagement.
+      </h1>
+
+      <p class="project-subtitle">
+        An interactive web experience exposing the invisible
+        economy behind digital attention, where everyday
+        interactions become transactions of value.
+      </p>
+
+      <div class="project-intro">
+
+        <div class="project-description">
+
+          <p>
+            The Hidden Cost of Engagement explores how
+            social media platforms transform user
+            attention into economic value.
+          </p>
+
+          <p>
+            Using advertising data extracted from my own
+            Instagram activity, I developed an interactive
+            web experience that simulates how everyday
+            digital gestures, including viewing, pausing,
+            scrolling, and clicking, participate in the
+            attention economy.
+          </p>
+
+          <p>
+            By translating these interactions into visible
+            financial transactions, the project encourages
+            users to question how their online behavior
+            becomes a resource within advertising-driven
+            digital platforms.
+          </p>
+
+          <a
+            href="https://victoriagodinho.github.io/SelfPortrait/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-live"
+          >
+            View Live Project ↗
+          </a>
+
+        </div>
+
+        <div class="project-meta">
+
+          <div>
+            <span class="meta-label">Project</span>
+            <div class="meta-value">
+              Interactive Web Experience
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Role</span>
+            <div class="meta-value">
+              Creative Technologist &amp; Interaction Designer
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Tools</span>
+            <div class="meta-value">
+              HTML<br>
+              CSS<br>
+              JavaScript
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Data Source</span>
+            <div class="meta-value">
+              Personal Instagram Advertising Data
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Focus</span>
+            <div class="meta-value">
+              Critical Design<br>
+              Interaction Design<br>
+              Data Visualization<br>
+              Interface Ethics<br>
+              Web Development
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MAIN PROJECT VIDEO -->
+
+      <div class="video-frame">
+
+        <video
+          controls
+          playsinline
+          muted
+          loop
+          preload="metadata"
+          poster="../media/ads-thumb.jpg"
+        >
+
+          <source
+            src="../media/ads.mp4"
+            type="video/mp4"
+          >
+
+          Your browser does not support the video tag.
+
+        </video>
+
+        <p class="media-caption">
+          A simulation showing how user attention
+          is translated into symbolic advertising value.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- THE PROBLEM -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        01 / The Problem
+      </div>
+
+      <h2 class="section-title">
+        Attention as a currency.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          Social media interfaces are designed around
+          interactions that feel familiar, immediate,
+          and often insignificant. Scrolling through
+          content, pausing on an image, or clicking
+          an advertisement can become part of a
+          larger system of engagement and monetization.
+        </p>
+
+        <p>
+          However, the economic infrastructure behind
+          these interactions is rarely visible to
+          the person generating them.
+        </p>
+
+        <p>
+          The project investigates how an interactive
+          interface can reveal this relationship
+          between everyday digital behavior and
+          the attention economy.
+        </p>
+
+      </div>
+
+      <div class="insight-panel">
+
+        <div class="insight-label">
+          Central Design Question
+        </div>
+
+        <h3 class="insight-quote">
+
+          What if every interaction revealed
+          <span class="gradient-text">
+            the value of your attention?
+          </span>
+
+        </h3>
+
+        <p class="insight-description">
+          Rather than explaining the attention economy
+          through statistics alone, I wanted to create
+          an experience in which users could actively
+          participate in a simulated system of
+          monetization and observe its accumulation
+          through their own behavior.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- PERSONAL DATA & CONCEPT -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        02 / Concept &amp; Data
+      </div>
+
+      <h2 class="section-title">
+        Turning personal data into an experience.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The project began with advertising data
+          extracted from my own Instagram activity.
+          This personal dataset became the foundation
+          for recreating an environment populated
+          by personalized advertisements.
+        </p>
+
+        <p>
+          Instead of presenting the data as a
+          conventional report, I transformed it
+          into an interactive experience that
+          invites users to engage with advertisements
+          while observing a virtual financial
+          counter accumulate.
+        </p>
+
+        <p>
+          The simulation assigns symbolic monetary
+          values to different types of engagement,
+          making the relationship between attention,
+          interaction, and economic value tangible.
+        </p>
+
+      </div>
+
+      <!-- ENGAGEMENT VALUES -->
+
+      <div class="transaction-grid">
+
+        <article class="transaction-card">
+
+          <span class="transaction-index">
+            Interaction 01 / Viewing
+          </span>
+
+          <div class="transaction-value">
+            +$0.50
+          </div>
+
+          <h3>Passive Engagement</h3>
+
+          <p>
+            Viewing an advertisement contributes
+            a symbolic amount to the virtual counter,
+            representing the economic potential of
+            user attention even without an intentional
+            purchase or direct interaction.
+          </p>
+
+        </article>
+
+        <article class="transaction-card">
+
+          <span class="transaction-index">
+            Interaction 02 / Clicking
+          </span>
+
+          <div class="transaction-value">
+            +$3.00
+          </div>
+
+          <h3>Active Engagement</h3>
+
+          <p>
+            Clicking an advertisement contributes
+            a larger symbolic amount, illustrating
+            how different levels of interaction
+            can be assigned different economic
+            significance within advertising systems.
+          </p>
+
+        </article>
+
+      </div>
+
+      <p class="data-note">
+        The monetary values used in this experience
+        are symbolic design choices. They do not
+        represent actual Instagram advertising rates,
+        platform revenue, or verified earnings
+        generated by individual interactions.
+      </p>
+
+    </section>
+
+    <!-- DESIGN PROCESS -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        03 / Design &amp; Development
+      </div>
+
+      <h2 class="section-title">
+        Making an invisible transaction visible.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The interface was developed using HTML,
+          CSS, and JavaScript, with responsive
+          layouts, scroll-based interaction triggers,
+          animated transitions, and a digital receipt
+          representing accumulated financial value.
+        </p>
+
+        <p>
+          I experimented with interaction feedback
+          to simulate how a user's behavior could
+          be recorded and translated into a
+          monetary representation in real time.
+        </p>
+
+        <p>
+          The visual language borrows from familiar
+          social media interfaces while introducing
+          elements associated with financial
+          transactions, including counters, receipts,
+          and printer animations.
+        </p>
+
+        <p>
+          Combining these two visual systems creates
+          a contrast between the familiarity of
+          scrolling through advertisements and the
+          unfamiliar experience of seeing attention
+          represented as a financial transaction.
+        </p>
+
+      </div>
+
+      <!-- INTERACTION FLOW -->
+
+      <div class="flow-grid">
+
+        <article class="flow-card">
+
+          <span class="flow-index">
+            Stage 01
+          </span>
+
+          <h3>Exposure</h3>
+
+          <p>
+            The user enters an interface populated
+            by personalized Instagram advertisements,
+            recreating the familiar experience of
+            encountering commercial content online.
+          </p>
+
+        </article>
+
+        <article class="flow-card">
+
+          <span class="flow-index">
+            Stage 02
+          </span>
+
+          <h3>Engagement</h3>
+
+          <p>
+            Scroll-based triggers and clickable
+            interactions contribute symbolic monetary
+            values to the simulation, translating
+            digital behavior into visible transactions.
+          </p>
+
+        </article>
+
+        <article class="flow-card">
+
+          <span class="flow-index">
+            Stage 03
+          </span>
+
+          <h3>Revelation</h3>
+
+          <p>
+            An animated printing sequence introduces
+            a digital receipt that reveals the
+            cumulative symbolic value generated
+            throughout the experience.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- FINAL EXPERIENCE -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        04 / Final Experience
+      </div>
+
+      <h2 class="section-title">
+        From scrolling to a receipt.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The final experience moves through three
+          distinct interface states: advertisement
+          exposure, a simulated data-processing
+          transition, and a receipt documenting
+          accumulated engagement value.
+        </p>
+
+        <p>
+          The receipt acts as a physical-world
+          metaphor for an otherwise invisible
+          digital process, giving users a familiar
+          visual representation of the transactions
+          taking place throughout the simulation.
+        </p>
+
+      </div>
+
+      <div class="gallery-section">
+
+        <!-- AD OVERLOAD -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/ads.png"
+            alt="Landing page overloaded with personalized Instagram advertisements"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>01 — Advertisement Exposure</strong>
+
+            Landing page overloaded with personalized
+            Instagram ads, recreating an environment
+            in which user attention becomes the
+            central resource.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- PRINTING SCREEN -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/printing.png"
+            alt="Animated printer transition representing simulated data processing"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>02 — Processing Engagement</strong>
+
+            A printer-inspired transition that
+            represents the conversion of recorded
+            interactions into a financial document.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- RECEIPT SCREEN -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/receipt.png"
+            alt="Digital receipt displaying cumulative symbolic advertising value"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>03 — The Hidden Cost</strong>
+
+            A scrolling receipt revealing the
+            cumulative symbolic economic value
+            associated with the user's engagement.
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- REFLECTION -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        05 / Reflection
+      </div>
+
+      <div class="reflection-grid">
+
+        <div>
+
+          <h3>Design as a critical tool</h3>
+
+          <p>
+            This project reinforced my understanding
+            that interfaces do more than organize
+            information or facilitate interactions.
+            They also influence behavior, establish
+            priorities, and participate in larger
+            systems of value creation.
+          </p>
+
+          <p>
+            By translating an invisible data exchange
+            into an interactive visual metaphor,
+            I explored how design can encourage
+            awareness of the systems underlying
+            everyday digital experiences.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h3>Making systems tangible</h3>
+
+          <p>
+            Using my own advertising data allowed
+            me to approach the attention economy
+            from a personal perspective rather
+            than treating it as an abstract
+            technological concept.
+          </p>
+
+          <p>
+            The experience strengthened my interest
+            in creative technology as a medium
+            for making complex digital infrastructures
+            accessible, tangible, and open to
+            critical examination.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="project-bottom">
+
+      <a
+        href="../index.html#works"
+        class="project-link"
+      >
+        ← Back to all projects
+      </a>
+
+      <a
+        href="https://victoriagodinho.github.io/SelfPortrait/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-live"
+        style="margin-top: 0;"
+      >
+        Explore Live Project ↗
+      </a>
+
     </div>
-    <p class="subcopy" style="text-align:center; margin-top: 12px;">
-      A simulation showing how user attention translates into advertising value.
-    </p>
-  </section>
 
-  <!-- Description -->
-  <div class="content-section">
-    <h2>Description</h2>
-    <p>
-      <strong>The Hidden Cost of Engagement</strong> explores how social media platforms transform attention into profit. 
-      The experience mimics how even the smallest digital gestures—hovering, pausing, or clicking—can generate measurable economic impact.
-      By visualizing this invisible flow of money, the project invites users to question how their everyday online behaviors are monetized.
-    </p>
+  </main>
 
-    <h2>Concept</h2>
-    <p>
-      Using ad data extracted from my own Instagram activity, I recreated the experience of scrolling through ads that track and value each micro-interaction.
-      The project simulates how viewing an ad adds $0.50 to a virtual counter, while clicking it contributes $3.00.
-      These amounts are symbolic, designed to make visible the hidden infrastructures of engagement that drive the attention economy.
-    </p>
+  <!-- FOOTER -->
 
-    <h2>Design Process</h2>
-    <p>
-      The interface was developed using <strong>HTML, CSS, and JavaScript</strong>, with responsive design and animated receipts representing financial transactions.
-      I experimented with <strong>scroll-based triggers</strong> to simulate real-time tracking and user feedback loops.
-      The aesthetic borrows from Instagram’s minimalist UI but shifts its tone into a critical commentary on digital consumerism.
-    </p>
-
-    <h2>Reflection</h2>
-    <p>
-      This project reminded me that design is not neutral—interfaces shape behavior and value systems.
-      By turning the invisible data exchange into a visual, interactive metaphor, I wanted to bridge awareness and playfulness.
-      It was a reminder that every tap, swipe, or pause online participates in a vast network of value creation.
-    </p>
-  </div>
-
-  <!-- Smooth Reveal Gallery -->
-  <section class="gallery-section">
-    <div class="gallery-block">
-      <img src="../media/ads.png" alt="Ad Overload Interface">
-      <p class="caption">Landing page overloaded with personalized Instagram ads.</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/printing.png" alt="Loading Screen">
-      <p class="caption">Transition screen using printer animation to mimic data processing.</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/receipt.png" alt="Receipt Screen">
-      <p class="caption">Scrolling receipt showing the cumulative cost of ad engagement.</p>
-    </div>
-  </section>
-
-  <!-- Back Button -->
-  <div class="back-row">
-    <a href="../index.html#works" class="btn">← Back to Works</a>
-  </div>
-
-  <!-- Footer -->
   <footer>
-    © <span id="year"></span> Creative Technologist · UX Designer: Exploring attention, value, and interface ethics.
+
+    © <span id="year"></span>
+    Creative Technologist · UX Designer:
+    Exploring attention, value, and interface ethics.
+
   </footer>
 
+  <!-- SCRIPTS -->
+
   <script src="../js/script.js"></script>
-  <script>
-    /* Reveal-on-scroll animation for gallery blocks */
-    const blocks = document.querySelectorAll('.gallery-block');
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    blocks.forEach(b => obs.observe(b));
-  </script>
+
 </body>
 </html>
+
