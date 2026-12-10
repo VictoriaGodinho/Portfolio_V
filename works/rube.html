@@ -1,263 +1,1146 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rube Goldberg Machine — Interactive Dream Worlds</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rube Goldberg Machine — Victoria Godinho</title>
+
+  <meta name="description" content="A Unity-based Rube Goldberg machine exploring interactive storytelling, physics, motion, and dreamlike seasonal environments.">
+
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* --- Compact Project Layout (same as GlowFlow) --- */
-    .project-intro {
-      max-width: 920px;
-      margin: 100px auto 40px;
-      text-align: center;
-      padding: 0 20px;
+
+    /* GENERAL PROJECT LAYOUT */
+
+    * {
+      box-sizing: border-box;
     }
 
-    .project-intro h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 12px;
+    .project-container {
+      width: min(calc(100% - 48px), var(--maxw, 1200px));
+      margin: 0 auto;
     }
 
-    .project-intro p {
-      color: var(--muted);
-      font-size: clamp(16px, 1.2vw, 18px);
-      line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto 24px;
+    .project-container section {
+      min-height: unset;
+      display: block;
+      place-items: unset;
     }
 
-    /* Live Project Button */
-    .btn-live {
-      display: inline-block;
-      margin-bottom: 30px;
-      padding: 12px 28px;
-      background: linear-gradient(90deg,#ff8bd1,#a58bff);
-      color: #fff;
-      text-decoration: none;
+    /* PROJECT HERO */
+
+    .project-hero {
+      padding: 170px 0 100px;
+    }
+
+    .project-kicker {
+      color: var(--accent, #aaa);
+      text-transform: uppercase;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 12px 30px rgba(165, 139, 255, 0.18);
-      border-radius: 25px;
+      letter-spacing: .16em;
+      margin-bottom: 24px;
+      text-align: center;
     }
 
-    .btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(165, 139, 255, 0.25);
-      border-radius:25px
+    .project-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(46px, 8vw, 108px);
+      font-weight: 800;
+      line-height: .98;
+      letter-spacing: -.055em;
+      margin: 0 auto 24px;
+      color: var(--ink, #fff);
+      text-align: center;
+      max-width: 1100px;
     }
 
-    /* Video Section */
+    .project-subtitle {
+      max-width: 800px;
+      color: var(--muted, #aaa);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.5;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .project-intro {
+      display: grid;
+      grid-template-columns: 1.45fr .55fr;
+      gap: clamp(40px, 7vw, 100px);
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .project-description p,
+    .section-description p {
+      color: var(--muted, #aaa);
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT METADATA */
+
+    .project-meta {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      color: var(--muted, #aaa);
+      margin-bottom: 8px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink, #fff);
+      line-height: 1.6;
+    }
+
+    /* HERO VIDEO */
+
     .video-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 60px;
+      margin-top: 48px;
       width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--line, #333);
+      background: #000;
     }
 
     .video-frame video {
+      display: block;
       width: 100%;
-      max-width: 920px;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      background: rgba(255, 255, 255, 0.04);
-      transition: transform 0.4s var(--ease-std), box-shadow 0.4s var(--ease-std);
-      border-radius: 16px;
+      height: auto;
     }
 
-    .video-frame video:hover {
-      transform: scale(1.015);
-      box-shadow: 0 30px 80px rgba(165, 139, 255, 0.15);
-    }
-
-    /* Content Sections */
-    .content-section {
-      max-width: 850px;
-      margin: 60px auto 20px;
-      padding: 0 24px;
-    }
-
-    .content-section h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      margin-top: 48px;
-      margin-bottom: 10px;
-    }
-
-    .content-section p {
-      color: var(--muted);
-      font-size: 18px;
+    .media-caption {
+      padding: 18px 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
       line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
+      background: var(--card, #151515);
     }
 
-    /* Smooth Reveal Gallery */
-    .gallery-section {
-      width: 100%;
+    /* PROJECT SECTIONS */
+
+    .project-section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line, #333);
+    }
+
+    .section-number {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent, #aaa);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: var(--ink, #fff);
+    }
+
+    .section-description {
+      max-width: 800px;
+      margin-bottom: 48px;
+    }
+
+    /* SEASONAL WORLDS */
+
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .world-card {
+      position: relative;
       overflow: hidden;
-      padding: 22px 0 80px;
+      min-height: 260px;
+      padding: clamp(28px, 4vw, 42px);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .3s ease;
+    }
+
+    .world-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .world-card.spring {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 139, 209, .19),
+        var(--card, #151515) 85%
+      );
+    }
+
+    .world-card.fall {
+      background: linear-gradient(
+        145deg,
+        rgba(232, 133, 62, .19),
+        var(--card, #151515) 85%
+      );
+    }
+
+    .world-card.summer {
+      background: linear-gradient(
+        145deg,
+        rgba(67, 164, 255, .19),
+        var(--card, #151515) 85%
+      );
+    }
+
+    .world-card.winter {
+      background: linear-gradient(
+        145deg,
+        rgba(204, 226, 255, .16),
+        var(--card, #151515) 85%
+      );
+    }
+
+    .world-index {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted, #aaa);
+      margin-bottom: 32px;
+    }
+
+    .world-card h3 {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: var(--ink, #fff);
+      margin: 0 0 12px;
+    }
+
+    .world-card p {
+      color: var(--muted, #aaa);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 420px;
+      margin: 0;
+    }
+
+    .world-mood {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 28px;
+      padding: 8px 14px;
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      font-size: 12px;
+      color: var(--ink, #fff);
+    }
+
+    /* DESIGN PROCESS CARDS */
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .strategy-card {
+      padding: 32px;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .strategy-index {
+      display: block;
+      color: var(--accent, #aaa);
+      font-size: 12px;
+      margin-bottom: 40px;
+    }
+
+    .strategy-card h3 {
+      font-family: var(--font-display, sans-serif);
+      color: var(--ink, #fff);
+      font-size: 24px;
+      letter-spacing: -.025em;
+      margin: 0 0 16px;
+    }
+
+    .strategy-card p {
+      color: var(--muted, #aaa);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* PROCESS GALLERY */
+
+    .gallery-section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 40px;
     }
 
     .gallery-block {
-      position: relative;
-      width: 100%;
-      margin: 0 auto 42px;
-      max-width: 1200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 20px;
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: var(--card, #151515);
+    }
+
+    .gallery-block:last-child {
+      grid-column: 1 / -1;
     }
 
     .gallery-block img {
+      display: block;
       width: 100%;
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease-std), transform 1s var(--ease-std);
+      height: auto;
     }
 
-    .gallery-block.visible img {
-      opacity: 1;
-      transform: translateY(0);
+    .gallery-block .caption {
+      padding: 24px;
+      margin: 0;
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      border-top: 1px solid var(--line, #333);
     }
 
-    .caption {
-      max-width: 720px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16.5px;
-      text-align: center;
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 1s var(--ease-std) .15s, transform 1s var(--ease-std) .15s;
+    .gallery-block .caption strong {
+      display: block;
+      color: var(--ink, #fff);
+      font-size: 18px;
+      margin-bottom: 8px;
     }
 
-    .gallery-block.visible .caption {
-      opacity: 1;
-      transform: translateY(0);
+    /* CREATIVE TURNING POINT */
+
+    .insight-panel {
+      position: relative;
+      overflow: hidden;
+      margin-top: 40px;
+      padding: clamp(32px, 6vw, 70px);
+      border: 1px solid var(--line, #333);
+      border-radius: var(--radius-lg, 18px);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 139, 209, .08),
+        rgba(165, 139, 255, .08)
+      );
     }
 
-    .back-row {
-      text-align: center;
-      margin: 80px 0 90px;
+    .insight-label {
+      color: var(--accent, #aaa);
+      font-size: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
     }
+
+    .insight-quote {
+      font-family: var(--font-display, sans-serif);
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: var(--ink, #fff);
+      max-width: 900px;
+      margin: 0 0 24px;
+    }
+
+    .insight-description {
+      max-width: 740px;
+      color: var(--muted, #aaa);
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* REFLECTION */
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 50px;
+      align-items: start;
+    }
+
+    .reflection-grid h3 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 26px;
+      color: var(--ink, #fff);
+      letter-spacing: -.025em;
+      margin: 0 0 20px;
+    }
+
+    .reflection-grid p {
+      font-size: 16px;
+      color: var(--muted, #aaa);
+      line-height: 1.85;
+      margin: 0 0 20px;
+    }
+
+    /* PROJECT NAVIGATION */
+
+    .project-bottom {
+      padding: 70px 0 100px;
+      border-top: 1px solid var(--line, #333);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      color: var(--ink, #fff);
+      border: 1px solid var(--line, #333);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .25s ease;
+    }
+
+    .project-link:hover {
+      background: var(--card, #222);
+      border-color: var(--accent, #aaa);
+      transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .strategy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reflection-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .project-container {
+        width: calc(100% - 36px);
+      }
+
+      .project-hero {
+        padding: 120px 0 65px;
+      }
+
+      .project-title {
+        font-size: clamp(38px, 11vw, 60px);
+      }
+
+      .project-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .project-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-section {
+        padding: 65px 0;
+      }
+
+      .section-description {
+        margin-bottom: 32px;
+      }
+
+      .worlds-grid,
+      .gallery-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-block:last-child {
+        grid-column: auto;
+      }
+
+      .world-card {
+        min-height: 230px;
+      }
+
+      .gallery-block .caption,
+      .media-caption {
+        padding: 18px;
+      }
+
+      .insight-panel {
+        padding: 30px 24px;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
-  <!-- Background layers -->
+
+  <!-- BACKGROUND LAYERS -->
+
   <div class="bg-orbs" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- NAVIGATION -->
+
   <header>
+
     <nav class="nav">
-      <div class="logo">CT · <span>UX</span></div>
+
+      <div class="logo">
+        CT · <span>UX</span>
+      </div>
+
       <div>
         <a href="../index.html">Home</a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#works" class="active">Works</a>
         <a href="../index.html#contact" class="btn-ghost">Contact</a>
       </div>
+
     </nav>
+
   </header>
 
-  <!-- Title + Video -->
-  <section class="project-intro">
-    <h1 class="headline" data-kinetic>Rube Goldberg Machine</h1>
-    <p>
-      A Rube Goldberg machine inspired by a childhood dream, where a marble travels through four distinct fantasy worlds: each reflecting a different season, color palette, and mood.
-    </p>
+  <main class="project-container">
 
-  
-    <div class="video-frame">
-      <video controls playsinline muted loop poster="../media/rube-thumb.jpg">
-        <source src="../media/rube-goldberg.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+    <!-- HERO -->
+
+    <section class="project-hero">
+
+      <div class="project-kicker">
+        Creative Technology · 3D Animation · Environmental Storytelling
+      </div>
+
+      <h1 class="project-title">
+        Rube Goldberg Machine.
+      </h1>
+
+
+      <div class="project-intro">
+
+        <div class="project-description">
+
+          <p>
+            Rube Goldberg Machine is a 3D animated
+            interactive project created in Unity,
+            where a marble travels through four dreamlike
+            worlds, each representing a different season.
+          </p>
+
+          <p>
+            Inspired by a childhood dream, the experience
+            transforms a traditional chain-reaction
+            machine into a visual narrative that unfolds
+            through changing environments, color palettes,
+            lighting, and motion.
+          </p>
+
+          <p>
+            The project merges storytelling, physics,
+            and motion design to explore how small
+            actions can create continuous, playful,
+            and emotionally expressive experiences.
+          </p>
+
+        </div>
+
+        <div class="project-meta">
+
+          <div>
+            <span class="meta-label">Project</span>
+            <div class="meta-value">
+              Interactive 3D Experience
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Role</span>
+            <div class="meta-value">
+              Creative Technologist &amp; Designer
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Tools</span>
+            <div class="meta-value">
+              Unity
+            </div>
+          </div>
+
+          <div>
+            <span class="meta-label">Focus</span>
+            <div class="meta-value">
+              Environmental Design<br>
+              3D Animation<br>
+              Physics-Based Interaction<br>
+              Visual Storytelling<br>
+              Motion Design
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MAIN PROJECT VIDEO -->
+
+      <div class="video-frame">
+
+        <video
+          controls
+          playsinline
+          muted
+          loop
+          preload="metadata"
+          poster="../media/rube-thumb.jpg"
+        >
+
+          <source
+            src="../media/rube-goldberg.mp4"
+            type="video/mp4"
+          >
+
+          Your browser does not support the video tag.
+
+        </video>
+
+        <p class="media-caption">
+          A walkthrough of the Rube Goldberg interactive
+          worlds and seasonal transitions.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CONCEPT -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        01 / Concept
+      </div>
+
+      <h2 class="section-title">
+        A dream translated into motion.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          This project was inspired by a childhood dream
+          in which each room transformed into an entirely
+          new environment.
+        </p>
+
+        <p>
+          I reimagined that experience through four
+          interconnected fantasy worlds, using a marble
+          as the continuous element that travels between
+          them.
+        </p>
+
+        <p>
+          Rather than treating the Rube Goldberg machine
+          solely as a sequence of mechanical reactions,
+          I approached it as a storytelling system.
+          Each interaction becomes a transition between
+          environments, guiding the viewer through
+          a changing emotional and visual landscape.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- FOUR SEASONAL WORLDS -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        02 / Art Direction
+      </div>
+
+      <h2 class="section-title">
+        Four worlds. Four emotions.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          Each environment represents a different season,
+          with its own color palette, lighting, atmosphere,
+          and emotional tone.
+        </p>
+
+        <p>
+          Together, these worlds form a continuous
+          narrative in which changes in color, sound,
+          and rhythm communicate the transition from
+          one environment to the next.
+        </p>
+
+      </div>
+
+      <div class="worlds-grid">
+
+        <!-- SPRING -->
+
+        <article class="world-card spring">
+
+          <div>
+
+            <span class="world-index">
+              World 01 / Spring
+            </span>
+
+            <h3>Candyland</h3>
+
+            <p>
+              Pastel pinks and a playful visual atmosphere
+              evoke childhood nostalgia, imagination,
+              and the feeling of entering a fantasy world.
+            </p>
+
+          </div>
+
+          <span class="world-mood">
+            Nostalgia &amp; Playfulness
+          </span>
+
+        </article>
+
+        <!-- FALL -->
+
+        <article class="world-card fall">
+
+          <div>
+
+            <span class="world-index">
+              World 02 / Fall
+            </span>
+
+            <h3>Fall World</h3>
+
+            <p>
+              Warm orange hues create a cinematic
+              atmosphere, introducing a softer and
+              more reflective emotional transition.
+            </p>
+
+          </div>
+
+          <span class="world-mood">
+            Warmth &amp; Reflection
+          </span>
+
+        </article>
+
+        <!-- SUMMER -->
+
+        <article class="world-card summer">
+
+          <div>
+
+            <span class="world-index">
+              World 03 / Summer
+            </span>
+
+            <h3>Summer World</h3>
+
+            <p>
+              Bright blue tones bring energy and
+              visual contrast to the journey,
+              shifting the experience toward a
+              more vibrant seasonal atmosphere.
+            </p>
+
+          </div>
+
+          <span class="world-mood">
+            Energy &amp; Vibrancy
+          </span>
+
+        </article>
+
+        <!-- WINTER -->
+
+        <article class="world-card winter">
+
+          <div>
+
+            <span class="world-index">
+              World 04 / Winter
+            </span>
+
+            <h3>Winter World</h3>
+
+            <p>
+              Icy whites and cooler tones create
+              a serene, reflective environment,
+              bringing a sense of calm to the
+              seasonal journey.
+            </p>
+
+          </div>
+
+          <span class="world-mood">
+            Serenity &amp; Stillness
+          </span>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- DESIGN PROCESS -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        03 / Design Process
+      </div>
+
+
+      <div class="section-description">
+
+        <p>
+          I began by whiteboxing the environment in Unity
+          to establish the spatial layout and test the
+          mechanics of the chain-reaction machine.
+        </p>
+
+        <p>
+          Once the foundational interactions were
+          established, I refined each world's lighting,
+          textures, and color palette to communicate
+          its intended emotional tone.
+        </p>
+
+        <p>
+          The development process required balancing
+          the functional behavior of the physics-based
+          system with the visual continuity of the
+          four seasonal environments.
+        </p>
+
+      </div>
+
+      <div class="strategy-grid">
+
+        <article class="strategy-card">
+
+          <span class="strategy-index">01</span>
+
+          <h3>Whiteboxing</h3>
+
+          <p>
+            Establishing the spatial structure,
+            testing the marble's movement, and
+            developing the foundational mechanics
+            of the chain-reaction system.
+          </p>
+
+        </article>
+
+        <article class="strategy-card">
+
+          <span class="strategy-index">02</span>
+
+          <h3>Visual Exploration</h3>
+
+          <p>
+            Experimenting with lighting, textures,
+            and seasonal color palettes to create
+            a distinct emotional identity for
+            each environment.
+          </p>
+
+        </article>
+
+        <article class="strategy-card">
+
+          <span class="strategy-index">03</span>
+
+          <h3>Environmental Refinement</h3>
+
+          <p>
+            Bringing mechanics and visual storytelling
+            together through the composition of the
+            final environments and their transitions.
+          </p>
+
+        </article>
+
+      </div>
+
+      <!-- PROCESS IMAGES -->
+
+      <div class="gallery-section">
+
+        <!-- WHITEBOXING -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/progress1.png"
+            alt="Early whiteboxing stage of the Rube Goldberg machine"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>Whiteboxing — Early Stage</strong>
+
+            Establishing the initial environment,
+            spatial relationships, and mechanical
+            interactions inside Unity.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- COLOR EXPLORATION -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/progress2.png"
+            alt="Color and visual experiments for the seasonal environments"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>Color Experiments</strong>
+
+            Exploring visual treatments and seasonal
+            palettes to develop the emotional
+            identity of each world.
+
+          </figcaption>
+
+        </figure>
+
+        <!-- FINAL LAYOUT -->
+
+        <figure class="gallery-block">
+
+          <img
+            src="../media/progress4.png"
+            alt="Final Rube Goldberg machine scene layout"
+            loading="lazy"
+          >
+
+          <figcaption class="caption">
+
+            <strong>Final Scene Layout</strong>
+
+            The developed environment, bringing
+            together the chain-reaction mechanics
+            and the visual direction of the
+            interconnected fantasy worlds.
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- CREATIVE TURNING POINT -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        04 / Creative Iteration
+      </div>
+
+      <h2 class="section-title">
+        Starting over, finding a new direction.
+      </h2>
+
+      <div class="section-description">
+
+        <p>
+          The original concept for this project was
+          completely different. I initially planned
+          to create a Rube Goldberg machine based
+          on the experience of my daily commute.
+        </p>
+
+        <p>
+          However, after losing my progress twice
+          during development, I decided to reconsider
+          the entire creative direction instead of
+          rebuilding the same experience.
+        </p>
+
+        <p>
+          I returned to a childhood memory and began
+          developing a more imaginative and personal
+          narrative centered around dreamlike spaces
+          and seasonal transitions.
+        </p>
+
+      </div>
+
+      <div class="insight-panel">
+
+        <div class="insight-label">
+          Creative Turning Point
+        </div>
+
+        <h3 class="insight-quote">
+          A technical setback became an opportunity
+          for creative reinvention.
+        </h3>
+
+        <p class="insight-description">
+          Losing my original progress pushed me to
+          rethink what the project could become.
+          The resulting experience was more personal,
+          expressive, and closely connected to my
+          interest in environmental storytelling
+          and emotional design.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- REFLECTION -->
+
+    <section class="project-section">
+
+      <div class="section-number">
+        05 / Reflection
+      </div>
+
+      <div class="reflection-grid">
+
+        <div>
+
+          <h3>Storytelling through motion</h3>
+
+          <p>
+            This project allowed me to explore how
+            movement, spatial composition, color,
+            and environmental changes can communicate
+            a narrative without relying on dialogue
+            or explicit written explanations.
+          </p>
+
+          <p>
+            Working with a physics-based system
+            encouraged me to consider how individual
+            interactions contribute to the rhythm
+            and emotional progression of an
+            entire experience.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h3>Embracing creative uncertainty</h3>
+
+          <p>
+            The process taught me to embrace accidents
+            and recognize unexpected challenges as
+            opportunities to reconsider creative
+            decisions.
+          </p>
+
+          <p>
+            By reframing frustration as inspiration,
+            I developed a project that felt more
+            connected to my imagination and strengthened
+            my interest in designing worlds that
+            communicate emotion through motion.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="project-bottom">
+
+      <a
+        href="../index.html#works"
+        class="project-link"
+      >
+        ← Back to all projects
+      </a>
+
     </div>
-    <p class="subcopy" style="text-align:center; margin-top: 12px;">
-      A walkthrough of the Rube Goldberg interactive worlds and seasonal transitions.
-    </p>
-  </section>
 
-  <!-- Description -->
-  <div class="content-section">
-    <h2>Description</h2>
-    <p>
-      <strong>Rube Goldberg Machine</strong> is a 3D animated interactive project created using Unity software, where a marble travels through four dreamlike worlds, each representing a different season. 
-      The work merges storytelling, physics, and motion design to visualize how small actions can create playful, chain-reaction narratives.
-    </p>
+  </main>
 
-    <h2>Concept</h2>
-    <p>
-      This project was inspired by a childhood dream where each room transformed into a new environment. I reimagined that concept by creating four interconnected worlds:
-      <strong>Candyland (Spring)</strong>, <strong>Fall World</strong>, <strong>Summer World</strong>, and <strong>Winter World</strong>.
-      Each stage reflects a different mood and uses color, sound, and rhythm to guide the viewer through a continuous flow of motion.
-    </p>
+  <!-- FOOTER -->
 
-    <h2>Design Process</h2>
-    <p>
-      I first white-boxed the environment to test the mechanics, then refined each world’s lighting and textures to reflect its emotional tone.
-      Pastel pinks for Candyland evoke childhood nostalgia, orange hues for Fall feel warm and cinematic, bright blues for Summer create energy, and icy whites for Winter feel serene and reflective.
-    </p>
-
-    <h2>Reflection</h2>
-    <p>
-      This project originally started as a story about my daily commute, but after losing my progress twice, I decided to reinvent it.
-      That setback ended up being a creative turning point, because it pushed me toward a more imaginative and personal direction.  
-      I learned to embrace accidents, reframe frustration as inspiration, and build worlds that reflect emotion through motion.
-    </p>
-  </div>
-
-  <!-- Smooth Reveal Gallery -->
-  <section class="gallery-section">
-    <div class="gallery-block">
-      <img src="../media/progress1.png" alt="Initial Sketch">
-      <p class="caption">Whiteboxing — Early Stage</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/progress2.png" alt="Color Experiments">
-      <p class="caption">Color Experiments</p>
-    </div>
-
-    <div class="gallery-block">
-      <img src="../media/progress4.png" alt="Final Scene Layout">
-      <p class="caption">Final Scene Layout</p>
-    </div>
-  </section>
-
-  <!-- Back Button -->
-  <div class="back-row">
-    <a href="../index.html#works" class="btn">← Back to Works</a>
-  </div>
-
-  <!-- Footer -->
   <footer>
-    © <span id="year"></span> Creative Technologist · UX Designer: Interactive storytelling through animation and motion design.
+
+    © <span id="year"></span>
+    Creative Technologist · UX Designer:
+    Interactive storytelling through animation
+    and motion design.
+
   </footer>
 
+  <!-- SCRIPTS -->
+
   <script src="../js/script.js"></script>
-  <script>
-    /* Reveal-on-scroll animation for gallery blocks */
-    const blocks = document.querySelectorAll('.gallery-block');
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    blocks.forEach(b => obs.observe(b));
-  </script>
+
 </body>
 </html>
